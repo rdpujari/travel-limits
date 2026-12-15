@@ -4,6 +4,14 @@
 
 [ML for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · [Challenge 3.25 simulator](https://github.com/zzy-kevin/SEM-FASTGym) · [Watch the demo](pitch/Project%20video.mp4) · [Transcript](pitch/Transcript.md) · [Subtitles](pitch/Narration.srt) · [Two-page report](pitch/Scientific%20summary.pdf)
 
+## New comparison on every recorded start
+
+Under hard travel limits, the learned controller followed by multiscale sharpness search scored **80.82%** across volumes. Multiscale search alone scored 68.84%. The original hybrid reached 61.57% under these same conditions. The new combination won six of seven date groups. On August 27, search alone was better. All four main methods were rerun with the original simulator on all 25,346 starts.
+
+[Compare nine policies by date](all-starts/Results.html) · [Full study and checks](all-starts/README.md) · [Evidence and prior art](all-starts/Sources.md)
+
+The report and video above cover the earlier 1,280-start study with a synthetic margin. Keep the two motion rules and start sets separate.
+
 ## Follow a controller from start to stop
 
 Download the repository and open [the offline replay](control-study/Replay.html). Pick a starting offset and move the acquisition slider. The two traces show the distance remaining after each image. Choose **See August 27** to inspect a failure that the overall score hides. All five methods missed every one of the 64 starts on that acquisition date.
