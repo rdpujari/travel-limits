@@ -1,0 +1,142 @@
+1
+00:00:00,000 --> 00:00:02,376
+Watch the microscope on the left.
+
+2
+00:00:02,376 --> 00:00:04,752
+The controller asks it to move.
+
+3
+00:00:04,752 --> 00:00:06,811
+The image stays the same.
+
+4
+00:00:06,811 --> 00:00:09,820
+Should the controller try again, or turn back?
+
+5
+00:00:09,820 --> 00:00:13,861
+This is a replay from a scanning electron
+microscope simulator.
+
+6
+00:00:13,861 --> 00:00:17,903
+On field twenty-six, the fourth request hits a
+travel limit.
+
+7
+00:00:17,903 --> 00:00:20,890
+Even a blocked request costs an image.
+
+8
+00:00:20,890 --> 00:00:25,812
+Without a safeguard, the controller uses all
+fifty images and times out.
+
+9
+00:00:25,812 --> 00:00:30,370
+When it reverses, it reaches the expert setting
+on image sixteen.
+
+10
+00:00:30,370 --> 00:00:33,494
+Over five hundred and twelve starts, reversing
+added
+
+11
+00:00:33,494 --> 00:00:36,618
+eighty-four correct stops, but also five wrong
+ones.
+
+12
+00:00:36,618 --> 00:00:43,030
+And when we moved the limit right up to the
+target, a sideways step worked just as well.
+
+13
+00:00:43,030 --> 00:00:46,383
+That controller had already seen all eight
+fields.
+
+14
+00:00:46,383 --> 00:00:51,500
+Could we improve focus and correct astigmatism
+on fields left out of training?
+
+15
+00:00:51,500 --> 00:00:53,740
+We tried a different approach.
+
+16
+00:00:53,740 --> 00:00:57,358
+Take two images, one on either side of focus.
+
+17
+00:00:57,358 --> 00:01:02,699
+Use the change in edge contrast to predict a
+correction on all three axes.
+
+18
+00:01:02,699 --> 00:01:04,250
+Then search locally.
+
+19
+00:01:04,250 --> 00:01:07,558
+We tested forty volumes, with the same thirty-
+two
+
+20
+00:01:07,558 --> 00:01:10,518
+starting positions per volume for every method.
+
+21
+00:01:10,518 --> 00:01:14,870
+Each controller had fifty images to stop at the
+exact reference.
+
+22
+00:01:14,870 --> 00:01:18,062
+With the standard simulator margin, local search
+
+23
+00:01:18,062 --> 00:01:21,255
+alone succeeded four hundred and twenty-five
+times.
+
+24
+00:01:21,255 --> 00:01:24,447
+The learned controller alone managed just sixty-
+eight.
+
+25
+00:01:24,447 --> 00:01:27,640
+Together, they reached eight hundred and eighty.
+
+26
+00:01:27,640 --> 00:01:31,952
+The combination improved results on thirty-four
+volumes and tied on six.
+
+27
+00:01:31,952 --> 00:01:36,610
+It still stopped in the wrong place three
+hundred and ninety times.
+
+28
+00:01:36,610 --> 00:01:42,770
+When we held out entire acquisition dates,
+correct stops fell to eight hundred and
+nineteen.
+
+29
+00:01:42,770 --> 00:01:45,570
+The dataset doesn't identify separate specimens.
+
+30
+00:01:45,570 --> 00:01:47,931
+That leaves a clear next test.
+
+31
+00:01:47,931 --> 00:01:53,440
+Try new specimens and measure what happens when
+the microscope itself has to make each move.

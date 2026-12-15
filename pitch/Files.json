@@ -1,0 +1,13 @@
+{
+  "voice": "George",
+  "provider": "ElevenLabs",
+  "model": "eleven_v4",
+  "sound": "Speech only",
+  "captions": "Script timed by spoken sections. Individual caption times are approximate.",
+  "sha256": {
+    "Narration.srt": "44c7a146c13cb3f4bf7889343b699aea3df738263b6c508bc62c4e3ade570553",
+    "Project video.mp4": "a32b3ce199cb1d07c155ff575f94fc64af253cda45176968ba1af3e27bc39d17",
+    "Scientific summary.pdf": "8c18d3a47951ca79f9a091eaae9ea1ca21988fb391c9ed31674d5cd1e0dd7103",
+    "Transcript.md": "108868c3365ca7b150a8b64aa5a6f61ba2e1eb40ae17eb68ac261d79ed714cad"
+  }
+}
