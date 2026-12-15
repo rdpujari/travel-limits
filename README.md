@@ -1,6 +1,6 @@
 # Travel Limits
 
-**A scanning electron microscope controller asks to move. The recorded position stays put. Should it retry or reverse?** Under a hard travel limit, retrying once recovered 79 correct stops over the unmodified policy. Reversing immediately recovered 84. Both interventions also turned some timeouts into wrong stops.
+**In the SEM-FASTGym simulator, a microscope controller requests a move and the position stays put. Should it retry or reverse?** At a hard travel limit, the original policy stopped correctly on 350 of 512 starts. Retrying once recovered 79 more correct stops. Reversing immediately recovered 84. Both interventions also turned some timeouts into wrong stops. The policy had seen all eight fields in training.
 
 ![At a hard limit the unmodified policy, retry and reversal produce 350, 429 and 434 correct stops from the same 512 starts.](docs/overview.png)
 
@@ -29,7 +29,7 @@ We tested the same pretrained autofocus and astigmatism policy from 64 starting 
 | Retry once | 222 | 207 | 23.81 |
 | Reverse immediately | 226 | 208 | 23.41 |
 
-**83 of the 84 extra correct stops came from boundary starts.** Compared with retry, immediate reversal changed only five outcomes. Three wrong stops and two timeouts became correct stops, all in fields 17, 19 and 24. With the default simulator margin, none of the three variants encountered a fully blocked step. Each had 429 correct stops and no paired outcome changed.
+**83 of the 84 extra correct stops came from boundary starts.** Compared with retry, immediate reversal changed only five outcomes. Three wrong stops and two timeouts became correct stops, all in fields 17, 19 and 24. With the default simulator margin, none of the three variants encountered a fully blocked step. All three had the same outcomes at the default margin (429 correct, 45 wrong, 38 timeouts). Retry at the hard limit also had 429 correct stops, with 36 wrong and 47 timeouts.
 
 The pilot also asked whether the movement limit changed which policy performed better. The unmodified actor beat the one-step gradient search in all eight fields under both conditions. Its mean advantage narrowed from 56.64 to 40.63 percentage points. **The ranking did not reverse.** [Field contrasts](benchmark/screen/pilot-run/contrasts.csv) · [Overall results](benchmark/screen/pilot-run/overall.csv) · [Paired outcomes](benchmark/Paired%20outcomes.csv)
 
