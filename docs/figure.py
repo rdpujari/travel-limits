@@ -28,7 +28,7 @@ for i,(name,desc)in enumerate([('actor','No guard'),('retry','Retry once'),('rev
         ax.text(start+cnt/2,2-i,str(cnt),va='center',ha='center',weight='bold',size=11,color=fg)
         start+=cnt
     assert start==512
-for x,label,col in [(.22,'Correct',accent),(.42,'Wrong stop',orange),(.64,'Timeout','#8da4a9')]:
+for x,label,col in [(.22,'Correct',accent),(.42,'Wrong stop',orange),(.64,'Timeout','#d2dfe1')]:
     text(x,.191,'■',15,'bold',col)
     text(x+.025,.194,label,11,'bold')
 text(.042,.083,'With the simulator’s default margin, all three rules reached 429 correct stops. No start changed outcome.',11,'bold')

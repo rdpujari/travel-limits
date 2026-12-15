@@ -15,19 +15,8 @@ combo=(src/'Inspect.html').exists()
 with tempfile.TemporaryDirectory(prefix='mlm3-') as tmp:
     staged=Path(tmp)/'benchmark'
     shutil.copytree(src,staged)
-    if combo:
-        table=staged/'evidence/atoms/results/ladder/predictions.csv'
-        with gzip.open(str(table)+'.gz','rb') as stored,table.open('xb') as f:
-            shutil.copyfileobj(stored,f)
-        expected=json.loads((staged/'Files.json').read_bytes())[table.relative_to(staged).as_posix()]
-        assert digest(table)==expected
-        frames=rows(staged/'evidence/atoms/results/experimental/frames.csv')
-        r=next(v for v in frames if v['image_id'].endswith('00003-original'))
-        assert round(float(r['f1']),3)==.899
-        assert int(r['raw_edges'])-int(r['shared_edges'])==7
-        assert len(frames)==10 and sum(int(v['raw_edges'])-int(v['shared_edges'])for v in frames)==32
-        print('Frame 03: 7 of 47 original spacings lost. Ten frames: 32 losses.',flush=True)
-    else:
+    assert not combo
+    if not combo:
         results=rows(staged/'Paired outcomes.csv')
         for mode in ('open','clamp'):
             for baseline in ('actor','retry'):
@@ -38,6 +27,28 @@ with tempfile.TemporaryDirectory(prefix='mlm3-') as tmp:
                 assert left==(350 if mode=='clamp'and baseline=='actor'else 429)
                 assert right==(434 if mode=='clamp'else 429)
                 if mode=='open':assert all(x['baseline_result']==x['reversal_result']for x in r)
+                if mode=='clamp':
+                    from collections import Counter
+                    changed=[v for v in r if v['baseline_result']!=v['reversal_result']]
+                    actual=Counter((v['baseline_result'],v['reversal_result'])for v in changed)
+                    if baseline=='actor':
+                        assert actual=={('truncated','success'):84,('truncated','wrong_stop'):5}
+                    else:
+                        assert actual=={('truncated','success'):2,('wrong_stop','success'):3}
+                        assert set(v['volume_id'] for v in changed)=={'vol_17','vol_19','vol_24'}
+                    def face(v):return max(abs(int(v[k])) for k in ('start_iz','start_ix','start_iy'))==4
+                    assert sum(face(v)for v in r)==264
+                    assert sum(face(v) and v['baseline_result']=='success' for v in r)==(143 if baseline=='actor'else 222)
+                    assert sum(face(v) and v['reversal_result']=='success' for v in r)==226
+        pilot=staged/'screen/pilot-run'
+        contrasts=[r for r in rows(pilot/'contrasts.csv')if r['starts']=='all']
+        for k,mean in [('actor_gradient_open',56.640625),('actor_gradient_clamp',40.625)]:
+            vals=[float(v[k]) for v in contrasts]
+            assert len(vals)==8 and min(vals)>0 and sum(vals)/8==mean
+        for method,avg in [('actor',28.18),('retry',23.81),('reverse',23.41)]:
+            both=[v for v in rows(pilot/'overall.csv') if v['method']==method]
+            assert all(int(v[k])==0 for v in both if v['condition']=='open'for k in ('blocked','forced'))
+            assert round(float(next(v['average_steps']for v in both if v['condition']=='clamp')),2)==avg
         print('512 starts: 350/429/434 correct under clamp and 429 for each under margin.',flush=True)
     subprocess.run([sys.executable,'-I','-B','-X','utf8','verify.py'],cwd=staged,check=True)
 print('Verified the archived benchmark in a temporary working copy.')
