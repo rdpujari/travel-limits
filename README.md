@@ -1,66 +1,61 @@
-# Travel Limits
+# Travel Limits · SEM autofocus and astigmatism control
 
-**Can a learned correction get a scanning electron microscope close enough for local search to finish?** In SEM-FASTGym, a hybrid controller stopped at the exact expert setting on 880 of 1,280 starts across 40 held-out volumes. Local search alone succeeded on 425. The learned controller alone managed 68. All three had a 50-image limit and the same two-step synthetic margin.
+**Can two learned corrections help an SEM find focus and correct astigmatism?** In SEM-FASTGym, a controller that combined paired probes with local search stopped at the exact expert setting on **880 of 1,280 starts**. Local search alone succeeded on 425. Both had a 50-image budget. The hybrid used 26.89 images on average and search used 29.30.
 
-[ML for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · [Challenge 3.25 simulator](https://github.com/zzy-kevin/SEM-FASTGym) · [Watch the demo](pitch/Project%20video.mp4) · [Transcript](pitch/Transcript.md) · [Subtitles](pitch/Narration.srt) · [Two-page report](pitch/Scientific%20summary.pdf)
+[Replay a run](control-study/Replay.html) · [Video, controller at 1:04](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Executed notebook](control-study/Control%20study.ipynb) · [Protocol](control-study/Protocol.md) · [Results](control-study/controller-results/overall.csv) · [Challenge 3.25 simulator](https://github.com/zzy-kevin/SEM-FASTGym)
 
-## New comparison on every recorded start
+![On 1,280 paired simulator starts, both methods succeeded on 379, only the hybrid on 501, only local search on 46, and neither on 354.](docs/paired-stops.svg)
 
-Under hard travel limits, the learned controller followed by multiscale sharpness search scored **80.82%** across volumes. Multiscale search alone scored 68.84%. The original hybrid reached 61.57% under these same conditions. The new combination won six of seven date groups. On August 27, search alone was better. All four main methods were rerun with the original simulator on all 25,346 starts.
+## Follow a run
 
-[Compare nine policies by date](all-starts/Results.html) · [Full study and checks](all-starts/README.md) · [Evidence and prior art](all-starts/Sources.md)
+Download [Replay.html](control-study/Replay.html) with GitHub’s **Download raw file** button and open it locally. Move the acquisition slider to see how each controller spends its budget. Choose **See August 27** to inspect a failure. The replay uses recorded simulator trajectories and works offline.
 
-The report and video above cover the earlier 1,280-start study with a synthetic margin. Keep the two motion rules and start sets separate.
+Run this from the repository root with Python 3.12. It uses the standard library to compare saved outcomes on identical starts.
 
-## Follow a controller from start to stop
+```sh
+python -I -B control-study/paired.py
+```
 
-Download the repository and open [the offline replay](control-study/Replay.html). Pick a starting offset and move the acquisition slider. The two traces show the distance remaining after each image. Choose **See August 27** to inspect a failure that the overall score hides. All five methods missed every one of the 64 starts on that acquisition date.
+In the `fold open` row, expect 501 hybrid-only successes, 46 search-only successes, 379 shared successes and 354 shared failures. [Per-start records](control-study/controller-results/episodes.csv) · [Rebuild the experiment](control-study/README.md)
 
-The hybrid still made 390 wrong stops and 10 exits in the volume comparison. When we held out entire acquisition dates instead, correct stops fell to 819. We reused the same starts. Neither test establishes performance on independently identified specimens or real hardware.
+## How the controller decides
 
-[Control study](control-study/README.md) · [Executed notebook](control-study/Control%20study.ipynb) · [Scores by volume](control-study/controller-results/fields.csv) · [All trajectories](control-study/controller-results/)
+1. Acquire images one focus step below and above the current setting.
+2. Compare directional gradients at four scales. A 64-tree regressor estimates a correction in focus and both stigmator axes. Apply at most two corrections.
+3. Probe both sides of each axis and move toward higher sharpness. Stop when a sweep finds no improvement or the remaining budget is too small.
 
-Run `python -I -B control-study/paired.py` from the root to check the paired wins and losses without installing the simulator.
+The simulator charges for the first image, probes, corrections and return moves. It scores the final stop. Success requires an exact match on all three axes. [Controller code](control-study/benchmark.py) · [Training and splits](control-study/learn.py)
 
-## Replay a blocked move
+## What survives a change of split?
 
-**In the SEM-FASTGym simulator, a microscope controller requests a move and the position stays put. Should it retry or reverse?** At a hard travel limit, the original policy stopped correctly on 350 of 512 starts. Retrying once recovered 79 more correct stops. Reversing immediately recovered 84. Both interventions also turned some timeouts into wrong stops. The policy had seen all eight fields in training.
+Each method starts at the same 32 positions in each of 40 recorded volumes. The simulator’s default margin adds two synthetic steps beyond the recorded grid. Going farther ends the episode.
 
-![At a hard limit the unmodified policy, retry and reversal produce 350, 429 and 434 correct stops from the same 512 starts.](docs/overview.png)
-
-Clone or download the repository. Open [benchmark/Compare.html](benchmark/Compare.html) locally. Follow **Blocked move**, **Next decision** and **Outcomes**. The recorded example uses a hard limit. Change the motion setting to see what happened to the same starts in the two tables below the replay.
-
-| What you want to do | Start here |
-|---|---|
-| See a recovery and a wrong stop | [Executed notebook](Paired_starts.ipynb) · [Individual trajectories](benchmark/screen/pilot-run) |
-| Verify the recorded outcomes | Run `python -I -B check.py` with Python 3.12 at the repository root. Expect 350, 429 and 434 correct stops under the clamp. |
-| Inspect the controller | [Policy wrapper](benchmark/screen/screen.py) · [Pre-run protocol](benchmark/screen/Pilot.md) · [Configuration](benchmark/screen/Pilot.json) |
-| Rebuild the simulation | [Data and environment guide](docs/Reproduce.md) · [Full inference commands](benchmark/README.md) |
-
-The quick check runs in a temporary copy with the Python standard library. It needs no GPU, API key or microscope.
-
-## Where did reversal help?
-
-We tested the same pretrained autofocus and astigmatism policy from 64 starting positions in each of eight recorded fields. The policy saw images, motion history and the remaining budget. The evaluator knew the actual offsets. Each run allowed at most 50 images.
-
-| Response to a fully blocked move | Correct at boundary, 264 starts | Correct in interior, 248 starts | Mean images per start |
+| Method | Exact stops, volume folds | Exact stops, date holdouts | Mean images, volume folds |
 |---|---:|---:|---:|
-| No guard | 143 | 207 | 28.18 |
-| Retry once | 222 | 207 | 23.81 |
-| Reverse immediately | 226 | 208 | 23.41 |
+| Local search | 425 | 425 | 29.30 |
+| Adapted Ong | 44 | 44 | 8.14 |
+| Adapted MAPFoSt | 118 | 136 | 14.72 |
+| Learned corrections alone | 68 | 65 | 15.75 |
+| Learned corrections followed by search | 880 | 819 | 26.89 |
 
-**83 of the 84 extra correct stops came from boundary starts.** Compared with retry, immediate reversal changed only five outcomes. Three wrong stops and two timeouts became correct stops, all in fields 17, 19 and 24. With the default simulator margin, none of the three variants encountered a fully blocked step. All three had the same outcomes at the default margin (429 correct, 45 wrong, 38 timeouts). Retry at the hard limit also had 429 correct stops, with 36 wrong and 47 timeouts.
+With five volume folds, the hybrid also made 390 wrong stops and left the allowed area 10 times. With seven acquisition dates held out in turn, it made 448 wrong stops and left the area 13 times. All five methods missed every one of the 64 starts on August 27. [Inspect volumes 16 and 17](control-study/controller-results/fields.csv)
 
-The pilot also asked whether the movement limit changed which policy performed better. The unmodified actor beat the one-step gradient search in all eight fields under both conditions. Its mean advantage narrowed from 56.64 to 40.63 percentage points. **The ranking did not reverse.** [Field contrasts](benchmark/screen/pilot-run/contrasts.csv) · [Overall results](benchmark/screen/pilot-run/overall.csv) · [Paired outcomes](benchmark/Paired%20outcomes.csv)
+The dataset does not identify which volumes share a specimen. Neither split establishes performance on unseen materials. These are simulator results. The classical implementations are adaptations. A matched comparison with the complete upstream tuned baselines and five-fold RL agent remains open.
 
-## When can fewer timeouts be worse?
+## What happens at a hard travel limit?
 
-Immediate reversal turned 84 timeouts into correct stops and five into wrong stops. It left 45 timeouts. If a wrong stop costs more than 17.8 timeouts, the unmodified policy has lower total penalty under this simple model. That calculation ignores acquisition cost. We added the [cost example](Paired_starts.ipynb) after the pilot to make the trade-off explicit. A real operator would need to supply those costs.
+In a separate exploratory study, we tried every one of the 25,346 recorded starts. With hard limits and a four-scale sharpness score, the hybrid averaged 80.82% exact stops across volumes and search alone averaged 68.84%. The average gives each volume equal weight.
 
-## Limits and attribution
+There is a shortcut under this rule. Each grid is centred on the expert setting. With unrestricted simulator moves and reported motion, an image-blind controller can locate opposite corners and return to their midpoint. This makes the clamped grid useful for diagnosing behaviour at a boundary. The primary table uses the default margin.
 
-All results come from simulation. The pilot used a released actor that had seen all eight fields in training. The separate 40-volume study trained its own controllers on each allowed partition. The results cannot establish transfer to new specimens or real hardware. The pilot used an ONNX policy with movement rules. The held-out study used trees and image gradients. No language model operated a microscope.
+[Nine policies](all-starts/README.md) · [Scores by volume](all-starts/sem/recheck.csv) · [Simulator motion rules](https://github.com/zzy-kevin/SEM-FASTGym/blob/95d5048c8623050ba747a8a16940952c23c87350/sem_fastgym/simulator.py#L364-L428)
 
-The exploratory pilot ran before the scheduled coding launch on 15 December 2026. The earlier report and video in the benchmark folder describe that work. The updated materials in the pitch folder also include the later studies. The paired outcome analysis and notebook followed the launch. The [earlier range study](benchmark/evidence/sem/README.md) covers 21,952 episodes with a different 25-image budget. Codex wrote substantial code, ran the experiments and prepared these materials. ElevenLabs George narrated the video with Eleven v4. Claude Fable 5.2 reviewed selected pilot evidence and documentation. It did not rerun the controller.
+## Earlier pilot and presentation
 
-Data and adapted field images come from [Zhang et al., SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [upstream code](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) and [MIT notice](benchmark/screen/evidence/upstream/LICENSE) accompany the replay. No additional license has been granted for the original project code.
+The [video](pitch/Project%20video.mp4), [transcript](pitch/Transcript.md), [subtitles](pitch/Narration.srt) and [report](pitch/Scientific%20summary.pdf) cover the pilot and the 1,280-start comparison. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
+
+## Data and contributions
+
+The [SEM-FASTGym V1.0 data](https://doi.org/10.5281/zenodo.25042491) and adapted images are from Zhang et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Pinned simulator](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [MIT notice](benchmark/screen/evidence/upstream/LICENSE). No additional licence has been granted for the original project code.
+
+The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence and documentation. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
