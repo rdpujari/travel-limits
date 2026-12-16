@@ -1,157 +1,88 @@
-# Travel Limits · SEM autofocus and astigmatism control
+# Travel Limits · When SEM autofocus rankings change
 
-Rohitdutt Pujari · FAU Erlangen · solo entry · Microscopy Hackathon 3, challenge 3.25 · December 2026
+Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3 · Challenge 3.25 · Solo entry
 
-## Run the interactive SEM control laboratory
+**Moving one recorded boundary reversed the ranking of two autofocus controllers.** With the same starting images, the learned hybrid went from 76.37% to 47.94% exact stops. A tuned classical search went from 73.80% to 67.75%. An SEM benchmark can reward how a controller handles the sampled area as much as how it reads an image.
 
-Use Python 3.12 in a separate environment. Install the viewer dependencies once with `python -m pip install -r requirements.txt`. From the repository root, start the offline app with one command.
+In a separate balanced-window test, one ranked joint probe after classical search raised exact stops from **89.08% to 93.86%**. It used 2.19 more acquisitions on average. The gain of 4.78 percentage points missed the five-point requirement. All seven acquisition dates improved, but the same 40 volumes informed the experimental design. The conditional interaction arm stayed closed.
 
-```sh
-streamlit run app.py
+[Reproduce](docs/Reproduce.md) · [Single-probe experiment](diagonal/README.md) · [Geometry auditor](auditor/README.md) · [Limit guard](limit_guard/README.md) · [Valency evidence](docs/Valency.md) · [Development record](#development-record)
+
+![A recorded boundary reverses the hybrid and classical ranking. Equal tuning yields a small difference. Stopping a blocked RL action eliminates exits but loses correct stops.](docs/hero.svg)
+
+[Download the 300 dpi figure](docs/hero.png) · [Figure source](docs/hero.py)
+
+## Three-minute local check
+
+Use Python 3.12. Install the viewer requirements once. The time estimate starts after installation. On Windows, run from the extracted repository root.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -I -B check.py
+.\.venv\Scripts\python.exe -I -B verify.py --full
+.\.venv\Scripts\python.exe -I -B lab_data/test_app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open the loopback address printed by Streamlit. Try request seven, then switch on the limit guard. The app includes all 343 original PNGs from volume 01 and trajectories for all 40 regions. Set `SEM_DATA` to an extracted V1.0 directory for additional recorded frames. The optional [Windows lock file](lab_data/windows-py312.lock) lists the versions used for the clean-environment test.
+With the environment active, launch with `streamlit run app.py`. The app uses localhost. Default replay works offline. Only volume 01 has bundled images, with all 343 recorded frames. Other volumes show coordinates unless SEM_DATA points to a verified V1.0 folder. The app uses cached scores, predictions and trajectories. A new volume requires the [feature pipeline and fitting procedure](docs/Reproduce.md).
 
-[Equal-tuning protocol](PREREGISTRATION_325_EQUALTUNING.md) · [Reproduction commands](equal_tuning/README.md) · [Geometry auditor](auditor/README.md) · [Limit guard](limit_guard/README.md) · [50-request simulator check](bridge/README.md)
+Open **Boundary replay** at the default start (−1, 0, 2). At request seven the hybrid asks for X = +2 when the adjusted grid ends at +1. Turn on the guard. On this selected example the guarded hybrid takes 23 requests and 41 grid steps. Tuned bounded search takes 18 requests and 47 grid steps. The global rates underneath stay fixed when the example changes.
 
-Run `python -I -B verify.py` for the latest comparison and `python -I -B verify.py --full` to include the 160,440 one-wall replay checks. The original `python -I -B check.py` verifies the earlier benchmark. Run `python -I -B lab_data/test_app.py` to test the interface with the raw dataset disconnected.
+## What the boundary means
 
-The 25-request hybrid uses learned corrections and local search. The 50-request RL actor trained on all 40 volumes. They use different methods and boundary rules. Both run in simulation. Codex implemented these additions. The [laboratory data](lab_data/vol_01.zip) contains unaltered frames renamed by lattice offset from [Zhang et al., SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The dataset records a finite range of focus and stigmator settings. The edges reflect data collection choices. They are not calibrated mechanical limits. The reference setting sits in the middle of every original volume. Earlier tests showed that a controller using boundary feedback alone can exploit this geometry. The [auditor](auditor/README.md) computes the best *static* blind guess, assuming every legal setting can be reached in one charged request. It cannot exclude sequential leakage.
 
-## Earlier default-margin experiment
+In each balanced 4 × 4 × 4 window the reference occupies all 64 possible positions equally often for each local start. Visible limits alone allow a blind exact stop in 1.56% of cases. Visiting 25 distinct settings can cover 39.06%. A visit does not identify which image to keep.
 
-**Should a microscope spend some of its image budget on learned corrections?** At a limit of 25 images, adding corrections to a tuned search increased exact stops from **64.93% to 69.18%** in SEM-FASTGym. The gain fell short of the five points we required and reversed on three of seven acquisition dates. Both controllers started from every recorded position in the same 40 volumes. We averaged the rates across volumes.
+## Results by protocol
 
-**A better candidate emerged in the secondary comparisons.** With fixed unit steps, the four-scale hybrid reached **79.07%**. It beat the selected search on six dates and lost 26.82 points on 27 August. This comparison changes the step schedule as well as the corrections. We identified it after seeing the results. It needs a new test. [Date-by-date comparison](margin-study/results/posthoc.csv)
+Each exact stop has to match the expert focus and both stigmator coordinates. The initial image and every return cost one acquisition. The three protocols have different designs. Do not rank their percentages against one another.
 
-A separate check reached the expert setting on **25,344 of 25,346 starts without reading the pixels**. The simulator reports when a move crosses the recorded grid. Its expert target sits in the middle. Counting steps from the edges is enough to locate it. This result identifies a limitation of the benchmark. The image controllers never use that flag to choose moves.
-
-**Does the source of a probe image matter?** On 3,424 starts one step inside a focus face, we replaced one recorded image with a reconstruction for the first learned move only. The mean remaining error fell by 0.502 grid steps across seven dates. We have no recorded counterpart outside the grid, so this test cannot estimate the effect of the simulator's full margin. [Inspect the pairs](diagnostics/Probe%20325/README.md) · [Two-page report](diagnostics/Probe%20325/Probe%20report.pdf)
-
-One calibration stopped abnormally. A double-precision refit preserved all 50 affected primary moves. In one of 200 extra noise trials it changed a move and both searches missed the target. [Calibration audit](diagnostics/Calibration%2002/README.md)
-
-## What if the target is away from the midpoint?
-
-We moved one travel limit and replayed the same 40,110 starting cases using recorded frames only. The hybrid went from **76.37% exact on the full grid to 47.94%**. Search alone went from **73.80% to 67.75%**. Each percentage gives equal weight to seven acquisition dates. Both controllers used a 25-request cap. This separate test uses familiar volumes and custom limits.
-
-The hybrid lost 11,367 previous successes. In 7,961 of those runs, the first unsupported request came during local search after the learned corrections. Providing both controllers with the travel limits prevented exits. The modified hybrid reached 79.01%, while the training-selected search reached 82.47%.
-
-The design also exposed a shortcut. A controller that knows how we moved the wall can narrow the answer to two settings. Scoring those two images solved every case in at most four requests. That advantage depends on the test construction.
-
-[Study and data](diagnostics/Window%20325/README.md) · [Download the interactive replay](diagnostics/Window%20325/Replay.html) · [Date comparisons](diagnostics/Window%20325/results/contrasts.csv) · [Design review](diagnostics/Window%20325/Review.md)
-
-[Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
-
-![Exact-stop rates by image budget and gains and losses at 25 images for each date.](margin-study/budget.svg)
-
-## What changes the result?
-
-The search used the same four-scale score and step sizes in both arms at 25 images. With only unit steps, the apparent gain rose to 19.85 points. Restricting the comparison to starts at least two steps from each edge reversed the main result to a loss of 7.14 points. [Paired comparisons](margin-study/results/deltas.csv) · [Code](margin-study/efficient.py)
-
-To check the new study without raw images, use Python 3.12 with NumPy. The first command recomputes 4,967,816 outcomes from saved episode records. The second verifies how many moves the boundary check needs at every budget.
-
-```sh
-python -I -B margin-study/analyze.py
-python -I -B margin-study/geometry.py
-python -I -B "diagnostics/Probe 325/audit.py"
-python -I -B "diagnostics/Calibration 02/verify.py"
-python -I -B "diagnostics/Window 325/summarize_window.py" --check
-python -I -B "diagnostics/Window 325/verify.py"
-```
-
-## Earlier study on a sample of starts
-
-[Replay a run](control-study/Replay.html) · [Executed notebook](control-study/Control%20study.ipynb) · [Earlier protocol](control-study/Protocol.md) · [Earlier results](control-study/controller-results/overall.csv)
-
-![With acquisition dates held out, on 1,280 paired simulator starts both methods succeeded on 364, only the hybrid on 455, only local search on 61, and neither on 400.](docs/paired-stops.svg)
-
-## Results on the same 1,280 starts
-
-Every method runs from the same 1,280 starts, 32 drawn from each of 40 recorded volumes. The simulator's default margin adds two synthetic steps beyond the recorded grid, and going farther ends the episode. Hard limits clamp motion at the recorded edge.
-
-| Method | Date holdouts, default margin | Volume folds, default margin | Date holdouts, hard limits |
+| Recorded windows, cap 25 | Exact stops | Mean requests | Mean grid travel |
 |---|---:|---:|---:|
-| Local search | 425 | 425 | 427 |
-| Adapted Ong | 44 | 44 | 44 |
-| Adapted MAPFoSt | 136 | 118 | 133 |
-| Learned corrections alone | 65 | 68 | 61 |
-| Learned corrections followed by search | 819 | 880 | 798 |
-| Four-scale search, no learning (exploratory) | not run | not run | 891 |
-| Four-scale score, learned corrections then search (exploratory) | not run | not run | 1,031 |
+| Tuned classical search | 89.08% | 13.55 | 27.76 |
+| Learned two-probe hybrid | 89.51% | 13.82 | 28.91 |
+| Zero-correction probes | 88.54% | 16.14 | 30.88 |
+| Four-scale classical subset | 89.08% | 13.55 | 27.76 |
+| Classical plus one ranked diagonal | 93.86% | 15.74 | 32.40 |
+| Classical plus a random diagonal | 91.02% | 15.67 | 32.62 |
+| Classical plus a random unseen point | 90.06% | 15.62 | 36.11 |
 
-The default-margin columns are the primary result. Across the seven acquisition dates, the hybrid's gain over local search averaged 28.9 percentage points (95% t interval 13.2 to 44.6, exact sign-flip p = 0.031). It was positive on six dates and zero on August 27.
+**Equal tuning.** All arms use 163,840 placements with equal weight per volume within date and then equal weight per date. Nested tuning chose the four-scale score and steps 2 then 1 for classical on every fold, so the restricted subset ties it. Zero correction still pays for probes and landings. The hybrid improved by 0.43 points, with a descriptive 95% interval of −2.21 to +3.08. Four dates improved. The hybrid failed all three advancement tests. [Protocol](PREREGISTRATION_325_EQUALTUNING.md) · [Numbers](equal_tuning/results/decision.json)
 
-With date holdouts the hybrid made 448 wrong stops and left the allowed area 13 times. With five volume folds it made 390 wrong stops and left the area 10 times. Mean images per run were 28.88 for the date-holdout hybrid, 26.89 for the volume-fold hybrid and 29.30 for local search.
+**Joint probe.** After a fixed classical stop, the controller uses the observed one-axis losses to rank unseen two- and three-axis neighbors. It measures one candidate and either returns or resumes the unit search. The measured improvement was +4.78 points over classical (descriptive interval +0.95 to +8.62) and +2.84 over a random diagonal (−0.37 to +6.04). The evaluator averages all possible random choices. No branch receives another branch's images. A 15-request sensitivity gained 2.26 points over classical. [Locked protocol](diagonal/Protocol.md) · [Replication and failed gate](diagonal/README.md)
 
-Under the default margin, all five methods missed every one of the 64 starts on August 27. Under hard limits the four-scale search reached 33 of them and the four-scale hybrid 24. [Inspect volumes 16 and 17](control-study/controller-results/fields.csv)
+**One shortened boundary.** On 40,110 paired placements, giving the controller the bounds, skipping illegal probes and clipping landings recovered 11,125 of 11,367 previously successful paths lost to the restriction. The modified hybrid reached 79.01% versus 82.47% for tuned bounded search. Travel was 33.53 versus 51.66 grid steps at 18.26 versus 18.19 requests. These indices combine distinct physical axes. They cannot establish time, dose or wear savings. [Study](diagnostics/Window%20325/README.md) · [Guard checks](limit_guard/checked.json)
 
-The last two rows were absent from the original default-margin comparison. They come from a separate study of all 25,346 recorded starts, restricted here to the same 1,280. We chose the four-scale score after seeing these volumes. [The script that prints these rows and intervals](all-starts/same_starts.py)
+**RL diagnostic failure.** The supplied deployment actor trained on all 40 volumes. We sampled 16 starts per volume and used the upstream simulator with a cap of 50. At synthetic margin two the actor hit 555/640, versus 372/640 with our clip-and-stop adapter. Exits fell from 11 to zero. A fully blocked move caused STOP, which can preserve containment while destroying accuracy. Under strict recorded limits the same comparison was 370 versus 372. Under clamping it was 412 versus 372. This adapter is a failure example. The actor differs from the learned two-probe model. [Code and all environments](bridge/README.md)
 
-## What this does not show
+## Interpretation and literature
 
-- Performance on a microscope. Every result replays recorded images in a simulator.
-- Performance on unseen specimens. The dataset does not identify which volumes share a specimen, so neither split establishes it.
-- A ranking of published methods. The Ong and MAPFoSt rows are our adaptations. A matched comparison with the complete upstream tuned baselines and five-fold RL agent remains open.
-- Tolerance to small errors. Success requires an exact match on all three axes, so a stop one step away counts as a failure.
-- Transfer of the tuned search to a microscope with different margins, travel costs or a target away from the centre.
+These are simulations using measured SEM images and, where identified, synthetic exterior frames. No verified mapping connects regions to individual specimens. Dates may share material and the training folds overlap. The seven paired date effects are descriptive. No new-specimen, time-saving, hardware-safety or deployment claim follows. [Earlier studies, pilot and historical media](Earlier-studies.md) remain available for provenance. The files under pitch/ are earlier materials.
 
-## Check it yourself
+[Valency MCP searches](docs/Valency.md) helped separate score quality from search performance. In the archived audit, the four-scale score placed the expert setting first on 40/40 grids versus 34/40 for the original gradient score. Those grids also informed score choice. Paired probes and hybrid search have prior art.
 
-Run this from the repository root with Python 3.12. It uses the standard library to compare saved outcomes on identical starts and finishes in about a second.
+## Development record
 
-```sh
-python -I -B control-study/paired.py
-```
+Times are CET. The [published agenda](https://kaliningroup.github.io/mic_hackathon_3/agenda/) lists the formal launch on 15 December 2026 at 16:00. Git dates identify commits. Earlier local logs identify pre-launch runs. The hash locks are local evidence, not an external timestamp service.
 
-In the `day open` row, expect 455 hybrid-only successes, 61 search-only successes, 364 shared successes and 400 shared failures. The `fold open` row gives 501, 46, 379 and 354. [Per-start records](control-study/controller-results/episodes.csv)
+| Date and time | Commit or receipt | Work |
+|---|---|---|
+| Dec 15, before 16:00 | [02:04 range lock](benchmark/evidence/sem/lock.json), [10:51 pilot start](benchmark/screen/pilot-run/started.json), [10:53 completion](benchmark/screen/pilot-run/completed.json) | Pre-launch literature and setup, preliminary controller work, nested range experiment and eight-field pilot on the released data. Both earlier experiments entered the repository later. |
+| Dec 15, 17:41 | `72e184d` | First commit, including the pre-launch records. |
+| Dec 15, 22:11 and 22:50 | `b540ca3`, `48c5477` | Learned model and 40-volume date splits, followed by the clamped all-starts study. |
+| Dec 16, 01:29 to 02:04 | `4fe1801`, `6193f96`, `441d0c1` | Default-margin protocol, seven budgets and secondary analysis. The old pitch describes this phase. |
+| Dec 16, 10:41 and 11:05 | `744b156`, `eb2e00d` | Probe calibration check and paired boundary study. |
+| Dec 16, 12:53 to 13:18 | [Local seal](equal_tuning/preregistration.json), [successful start](equal_tuning/results/START.json), [bridge receipt](bridge/results/done.json), `e0869a1` | Equal tuning, geometry auditor, guard, 50-request diagnostic and Streamlit viewer. Protocol and results first entered Git together. [Initial import failure](equal_tuning/preflight_01/STOP.txt). |
+| Dec 16, 15:02 | `b42362f` | Invalid measurements, guard regressions, original bridge code preserved and viewer caveats. |
+| Dec 16, 15:06 | `9b6d618`, [locked files](diagonal/results/lock.json), [execution start](diagonal/results/START.json) | Committed the joint-probe rules and code before new evaluation. The same grids and failure modes had already been examined. |
+| Dec 16, 15:10 | `07a99a9`, [repeat receipt](diagonal/repeat/done.json) | Original and repeated outcomes, CLI correction and independent path checks. The fifth arm remained closed. |
 
-A second script prints the four-scale rows of the table, the August 27 counts and both date-level intervals from the saved outcomes. It also uses the standard library and takes about two seconds.
+## Attribution and assistance
 
-```sh
-python -I -B all-starts/same_starts.py
-```
-
-To watch a run, download [Replay.html](control-study/Replay.html) with GitHub’s **Download raw file** button and open it locally. Move the acquisition slider to see how each controller spends its budget. Choose **See August 27** to inspect a failure. The replay uses recorded simulator trajectories and works offline.
-
-Rebuilding the experiment needs the dataset and the packages pinned in [requirements.txt](control-study/requirements.txt). [Rebuild the experiment](control-study/README.md)
-
-## How the controller decides
-
-1. Acquire images one focus step below and above the current setting.
-2. Compare directional gradients at four scales. A 64-tree regressor estimates a correction in focus and both stigmator axes. Apply at most two corrections.
-3. Probe both sides of each axis and move toward higher sharpness. Stop when a sweep finds no improvement or the remaining budget is too small.
-
-The simulator charges for the first image, probes, corrections and return moves. It scores the final stop. [Controller code](control-study/benchmark.py) · [Training and splits](control-study/learn.py)
-
-## What happens at a hard travel limit?
-
-In a separate exploratory study, we tried every one of the 25,346 recorded starts. With hard limits and a four-scale sharpness score, the hybrid averaged 80.82% exact stops across volumes and search alone averaged 68.84%. With the original score the same two controllers averaged 61.57% and 32.11%. The average gives each volume equal weight.
-
-Averaged by date, the four-scale hybrid's gain over the four-scale search is 9.7 percentage points, with a 95% interval from −5.7 to +25.1. It was positive on six of seven dates and negative on August 27.
-
-There is a shortcut under this rule. Each grid is centred on the expert setting. With unrestricted simulator moves and reported motion, an image-blind controller can locate opposite corners and return to their midpoint. This makes the clamped grid useful for diagnosing behaviour at a boundary.
-
-[Nine policies](all-starts/README.md) · [Scores by volume](all-starts/sem/recheck.csv) · [Simulator motion rules](https://github.com/zzy-kevin/SEM-FASTGym/blob/95d5048c8623050ba747a8a16940952c23c87350/sem_fastgym/simulator.py#L364-L428)
-
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `margin-study/` | Default margin, 25,346 starts, seven budgets, 28 arms, geometry check and interactive comparison |
-| `control-study/` | The 40-volume controller study: protocol, code, per-start results, replay and notebook |
-| `all-starts/` | The exploratory study of all 25,346 starts under hard limits, with nine policies |
-| `benchmark/` | The earlier blocked-move pilot on eight fields, with its evidence and older copies of the video and report |
-| `pitch/` | Video, transcript, subtitles and two-page report |
-| `docs/` | Figure source and reproduction notes |
-| `check.py` | Verifies the pilot's evidence manifest (about ten seconds) |
-| `Paired_starts.ipynb` | Notebook that rebuilds the pilot's 512 paired starts from the trajectory logs |
-
-## Earlier pilot and presentation
-
-The [video](pitch/Project%20video.mp4), [transcript](pitch/Transcript.md), [subtitles](pitch/Narration.srt) and [report](pitch/Scientific%20summary.pdf) cover the new default-margin experiment. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
-
-## Data and contributions
-
-The [SEM-FASTGym V1.0 data](https://doi.org/10.5281/zenodo.25042491) and adapted images are from Zhang et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Pinned simulator](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [MIT notice](benchmark/screen/evidence/upstream/LICENSE). No additional licence has been granted for the original project code. To cite this work, use [CITATION.cff](CITATION.cff).
+[SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), Zhang et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [image bundle](lab_data/vol_01.zip) contains unaltered original PNGs renamed by lattice offset. Plots, derived scores and trajectories use the recorded volumes. [Pinned simulator and supplied actor](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [Upstream notice](benchmark/screen/evidence/upstream/LICENSE) · [Earlier upstream notice](benchmark/evidence/sem/upstream/LICENSE). The [MIT license](LICENSE) applies to original project software. Third-party material retains its existing terms. [Citation metadata](CITATION.cff).
 
 The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence, the new protocol, scoring code and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
+
+The AI narration above refers to the historical pitch. For the later experiments, Codex implemented the diagonal comparison, tests, documentation and figure. Claude Fable 5.2 independently proposed a diagonal investigation, challenged assumptions and proposed the conditional interaction model. The recorded numerical comparisons determine the decision.

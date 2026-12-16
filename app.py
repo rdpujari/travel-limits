@@ -161,6 +161,7 @@ def select_volume(prefix):
 
 def wall():
     st.subheader("What happens when the same move meets a closer wall?")
+    st.caption("The boundary is the edge of a sampled focus–stigmation volume. Its location can reveal the target. It does not measure a hardware travel limit.")
     st.caption("Volume 01   /   Recorded SEM frames   /   Learned two-probe hybrid   /   25 charged requests")
     with st.container(border=True):
         a,b,c=st.columns([2,2,1.5],vertical_alignment="center")
@@ -249,6 +250,16 @@ def equal():
                          "Without this date (pp)":round(d["leave_one_date_out_pp"][day],3)} for day,t in d["by_date"].items()]),
                          hide_index=True,width="stretch")
         st.caption("Intervals summarize seven paired date effects using Student t, six degrees of freedom. Overlapping training and uncertain specimen identity limit inference.")
+    with st.expander("Follow-up · One extra joint probe after classical search"):
+        follow=read_json(ROOT/"diagonal/results/decision.json")["25"]
+        rows=[]
+        for key,label in (("classical","Unchanged search"),("ranked","Ranked diagonal"),
+                          ("random_diagonal","Random diagonal"),("random_unseen","Random unseen setting")):
+            row=follow["arms"][key]
+            rows.append({"Policy":label,"Exact stops":f"{row['exact_pct']:.2f}%",
+                         "Mean requests":round(row["requests"],2),"Grid steps":round(row["travel"],2)})
+        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
+        st.caption("All seven dates, independent of filters. The ranked probe added 4.78 points at 2.19 extra requests. The five-point gate failed and the fifth arm stayed closed. Each random branch has the same cap. Acquisition costs include returns.")
     st.markdown("**Compare a matched start**")
     x,y=st.columns(2)
     k=x.slider("Target position index",0,63,21,key="eqtarget")

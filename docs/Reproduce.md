@@ -1,5 +1,37 @@
 # How to reproduce Travel Limits
 
+## Judge workflow
+
+Start at the extracted repository root with CPython 3.12. The two environments below have different purposes. For the viewer, install from the network once or use a prepared wheelhouse. No dataset download, model key or external service is needed for the default replay and checks. The [Windows lock](../lab_data/windows-py312.lock) records the viewer dependency versions.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -I -B check.py
+.\.venv\Scripts\python.exe -I -B verify.py --full
+.\.venv\Scripts\python.exe -I -B lab_data/test_app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+With the environment active, `streamlit run app.py` starts the local server. At the default settings, request seven leaves the recorded window. Toggle the guard and compare requests with travel. Only vol_01 contains bundled images. The remaining 39 volumes provide trajectories. Set SEM_DATA to the extracted V1.0 folder for locally available original images. Synthetic frames in the RL replay appear as coordinates only.
+
+The early benchmark and diagonal input hashes are checked by check.py. The main verifier checks the date splits and selected results, simulator records, original and repeated joint-probe receipts, cost accounting and numerical summaries. The full option also replays the restricted hybrid comparison and independently recomputes 5,120 diagonal examples. Run `python -I -B diagonal/verify.py --rerun` for full branch regeneration in a temporary directory. The [diagonal instructions](../diagonal/README.md) explain the archived CLI failure and its resolution. The [research log](../README.md#development-record) distinguishes prior work.
+
+## Separate research environment
+
+```powershell
+py -3.12 -m venv .research
+.\.research\Scripts\python.exe -m pip install -r research-requirements.txt
+$env:SEM_DATA = 'C:\path\to\sem_fastgym_v1'
+.\.research\Scripts\python.exe -I -B equal_tuning/prepare.py rebuilt.npz --compare equal_tuning/scores.npz
+```
+
+Replace the example path with the folder containing vol_01 to vol_40. Use the [dataset](https://doi.org/10.5281/zenodo.25042491) and [upstream instructions](../benchmark/screen/evidence/upstream/README.md). Follow [equal tuning](../equal_tuning/README.md) for all 28 tree fits on the cached features and [the separate RL bridge](../bridge/README.md) for fresh inference. Run research commands using the research Python and fresh outputs. Earlier preparation and training dependencies are recorded separately in the archived study directories.
+
+For the [hero figure](hero.svg) use Python 3.12 with Matplotlib 3.11.2, NumPy and Pillow. After verifying the results, run `python -I -B docs/hero.py`. The output is a vector SVG and a 300 dpi PNG.
+
+## Earlier eight-field pilot
+
 For a one-minute tour download or clone the project and open [Compare.html](../benchmark/Compare.html) locally. The fixed example uses a hard travel limit. The setting changes the two summary tables underneath it. Switching the baseline selects the same 512 starts again.
 
 ## Read a single start

@@ -43,6 +43,8 @@ t.button_group(key="view").set_value("equal")
 check()
 assert "0.43" in t.metric[0].value and t.metric[2].value=='4 of 7'
 assert any("Only volume 01" in c.value for c in t.caption)
+assert any("fifth arm stayed closed" in c.value for c in t.caption)
+assert any("93.86%" in str(df.value) for df in t.dataframe)
 t.slider(key="eqtarget").set_value(63)
 t.slider(key="eqstart").set_value(0)
 check()
