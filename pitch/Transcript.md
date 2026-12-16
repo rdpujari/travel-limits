@@ -1,47 +1,31 @@
-# Travel Limits · Narration
+# Travel Limits · spoken transcript
 
-Narrated by George using ElevenLabs Eleven v4. The video contains speech only.
+Rohitdutt Pujari · FAU Erlangen · Challenge 3.25. AI narration by ElevenLabs George, Eleven v4. Speech only.
 
-## 00:00:00
+## 00:00 · Travel Limits
 
-Watch the microscope on the left. The controller asks it to move. The image stays the same. Should the controller try again, or turn back?
+Imagine focusing a scanning electron microscope with just twenty-five images. Can a pair of learned corrections get you closer to the expert setting?
 
-## 00:00:09
+## 00:09 · Same starts
 
-This is a replay from a scanning electron microscope simulator. On field twenty-six, the fourth request hits a travel limit. Even a blocked request costs an image.
+Travel Limits tests this in a simulator. We start from every recorded position in forty volumes. Each test date stays out of training. We charge for the first image, every probe, and the trip back.
 
-## 00:00:20
+## 00:23 · Two probes per correction
 
-Without a safeguard, the controller uses all fifty images and times out. When it reverses, it reaches the expert setting on image sixteen.
+The controller takes two images on opposite sides of focus. A forest predicts how to adjust focus and both astigmatism controls. Then it runs the same search as its competitor.
 
-## 00:00:30
+## 00:36 · Primary test
 
-Over five hundred and twelve starts, reversing added eighty-four correct stops, but also five wrong ones. And when we moved the limit right up to the target, a sideways step worked just as well.
+At twenty-five images, search alone succeeds about sixty-five percent of the time. Adding corrections lifts that to sixty-nine percent, averaging across volumes. The gain falls short of five points.
 
-## 00:00:43
+## 00:49 · Date sensitivity
 
-That controller had already seen all eight fields. Could we improve focus and correct astigmatism on fields left out of training?
+Look at the dates. Four improve. Three get worse. The hybrid also leaves the allowed area almost twice as often. I wouldn't switch it on by default.
 
-## 00:00:51
+## 01:00 · Diagnostic
 
-We tried a different approach. Take two images, one on either side of focus. Use the change in edge contrast to predict a correction on all three axes. Then search locally.
+Then we tried ignoring the pixels. The simulator tells the controller when it crosses a grid edge. With the expert setting at the centre, counting steps from the edges solves all but two starts.
 
-## 00:01:04
+## 01:13 · Travel Limits
 
-We tested forty volumes, with the same thirty-two starting positions per volume for every method. Each controller had fifty images to stop at the exact reference.
-
-## 00:01:14
-
-With the standard simulator margin, local search alone succeeded four hundred and twenty-five times. The learned controller alone managed just sixty-eight. Together, they reached eight hundred and eighty.
-
-## 00:01:27
-
-The combination improved results on thirty-four volumes and tied on six. It still stopped in the wrong place three hundred and ninety times.
-
-## 00:01:36
-
-When we held out entire acquisition dates, correct stops fell to eight hundred and nineteen. The dataset doesn't identify separate specimens.
-
-## 00:01:45
-
-That leaves a clear next test. Try new specimens and measure what happens when the microscope itself has to make each move.
+That's a property of the simulation. For a fair test of autofocus, hide the boundary signal and vary the target position. You can inspect every budget and replay a failure in the repository.

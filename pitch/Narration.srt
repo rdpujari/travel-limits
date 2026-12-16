@@ -1,142 +1,119 @@
 1
-00:00:00,000 --> 00:00:02,376
-Watch the microscope on the left.
+00:00:00,000 --> 00:00:05,238
+Imagine focusing a scanning electron
+microscope with just twenty-five images.
 
 2
-00:00:02,376 --> 00:00:04,752
-The controller asks it to move.
+00:00:05,238 --> 00:00:09,600
+Can a pair of learned corrections get you
+closer to the expert setting?
 
 3
-00:00:04,752 --> 00:00:06,811
-The image stays the same.
+00:00:09,600 --> 00:00:12,581
+Travel Limits tests this in a simulator.
 
 4
-00:00:06,811 --> 00:00:09,820
-Should the controller try again, or turn back?
+00:00:12,581 --> 00:00:16,478
+We start from every recorded position in
+forty volumes.
 
 5
-00:00:09,820 --> 00:00:13,861
-This is a replay from a scanning electron
-microscope simulator.
+00:00:16,478 --> 00:00:19,155
+Each test date stays out of training.
 
 6
-00:00:13,861 --> 00:00:17,903
-On field twenty-six, the fourth request hits a
-travel limit.
+00:00:19,155 --> 00:00:23,600
+We charge for the first image, every
+probe, and the trip back.
 
 7
-00:00:17,903 --> 00:00:20,890
-Even a blocked request costs an image.
+00:00:23,600 --> 00:00:27,683
+The controller takes two images on
+opposite sides of focus.
 
 8
-00:00:20,890 --> 00:00:25,812
-Without a safeguard, the controller uses all
-fifty images and times out.
+00:00:27,683 --> 00:00:32,761
+A forest predicts how to adjust focus and
+both astigmatism controls.
 
 9
-00:00:25,812 --> 00:00:30,370
-When it reverses, it reaches the expert setting
-on image sixteen.
+00:00:32,761 --> 00:00:36,000
+Then it runs the same search as its
+competitor.
 
 10
-00:00:30,370 --> 00:00:33,494
-Over five hundred and twelve starts, reversing
-added
+00:00:36,000 --> 00:00:39,061
+At twenty-five images, search alone
+succeeds
 
 11
-00:00:33,494 --> 00:00:36,618
-eighty-four correct stops, but also five wrong
-ones.
+00:00:39,061 --> 00:00:41,635
+about sixty-five percent of the time.
 
 12
-00:00:36,618 --> 00:00:43,030
-And when we moved the limit right up to the
-target, a sideways step worked just as well.
+00:00:41,635 --> 00:00:46,816
+Adding corrections lifts that to
+sixty-nine percent, averaging across
+volumes.
 
 13
-00:00:43,030 --> 00:00:46,383
-That controller had already seen all eight
-fields.
+00:00:46,816 --> 00:00:49,500
+The gain falls short of five points.
 
 14
-00:00:46,383 --> 00:00:51,500
-Could we improve focus and correct astigmatism
-on fields left out of training?
+00:00:49,500 --> 00:00:50,887
+Look at the dates.
 
 15
-00:00:51,500 --> 00:00:53,740
-We tried a different approach.
+00:00:50,887 --> 00:00:52,324
+Four improve.
 
 16
-00:00:53,740 --> 00:00:57,358
-Take two images, one on either side of focus.
+00:00:52,324 --> 00:00:53,984
+Three get worse.
 
 17
-00:00:57,358 --> 00:01:02,699
-Use the change in edge contrast to predict a
-correction on all three axes.
+00:00:53,984 --> 00:00:58,072
+The hybrid also leaves the allowed area
+almost twice as often.
 
 18
-00:01:02,699 --> 00:01:04,250
-Then search locally.
+00:00:58,072 --> 00:01:00,400
+I wouldn't switch it on by default.
 
 19
-00:01:04,250 --> 00:01:07,558
-We tested forty volumes, with the same thirty-
-two
+00:01:00,400 --> 00:01:03,081
+Then we tried ignoring the pixels.
 
 20
-00:01:07,558 --> 00:01:10,518
-starting positions per volume for every method.
+00:01:03,081 --> 00:01:06,850
+The simulator tells the controller when it
+crosses a grid edge.
 
 21
-00:01:10,518 --> 00:01:14,870
-Each controller had fifty images to stop at the
-exact reference.
+00:01:06,850 --> 00:01:09,925
+With the expert setting at the centre,
+counting
 
 22
-00:01:14,870 --> 00:01:18,062
-With the standard simulator margin, local search
+00:01:09,925 --> 00:01:13,000
+steps from the edges solves all but two
+starts.
 
 23
-00:01:18,062 --> 00:01:21,255
-alone succeeded four hundred and twenty-five
-times.
+00:01:13,000 --> 00:01:15,271
+That's a property of the simulation.
 
 24
-00:01:21,255 --> 00:01:24,447
-The learned controller alone managed just sixty-
-eight.
+00:01:15,271 --> 00:01:17,600
+For a fair test of autofocus, hide
 
 25
-00:01:24,447 --> 00:01:27,640
-Together, they reached eight hundred and eighty.
+00:01:17,600 --> 00:01:20,957
+the boundary signal and vary the target
+position.
 
 26
-00:01:27,640 --> 00:01:31,952
-The combination improved results on thirty-four
-volumes and tied on six.
-
-27
-00:01:31,952 --> 00:01:36,610
-It still stopped in the wrong place three
-hundred and ninety times.
-
-28
-00:01:36,610 --> 00:01:42,770
-When we held out entire acquisition dates,
-correct stops fell to eight hundred and
-nineteen.
-
-29
-00:01:42,770 --> 00:01:45,570
-The dataset doesn't identify separate specimens.
-
-30
-00:01:45,570 --> 00:01:47,931
-That leaves a clear next test.
-
-31
-00:01:47,931 --> 00:01:53,440
-Try new specimens and measure what happens when
-the microscope itself has to make each move.
+00:01:20,957 --> 00:01:25,280
+You can inspect every budget and replay a
+failure in the repository.

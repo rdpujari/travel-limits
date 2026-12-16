@@ -2,11 +2,28 @@
 
 Rohitdutt Pujari · FAU Erlangen · solo entry · Microscopy Hackathon 3, challenge 3.25 · December 2026
 
-**Can two learned corrections help an SEM find focus and correct astigmatism?** In SEM-FASTGym, a controller that takes two probe images, applies up to two learned corrections and then searches locally stopped at the exact expert setting on **819 of 1,280 starts**. Every model was trained on other acquisition dates. Local search alone succeeded on 425. Both had a 50-image budget.
+**Should a microscope spend some of its image budget on learned corrections?** At a limit of 25 images, adding corrections to a tuned search increased exact stops from **64.93% to 69.18%** in SEM-FASTGym. The gain fell short of the five points we required and reversed on three of seven acquisition dates. Both controllers started from every recorded position in the same 40 volumes. We averaged the rates across volumes.
 
-In a later exploratory test under hard travel limits, a search that used a four-scale sharpness score and no learning reached 891 of the same starts. This hybrid reached 798 under that rule. The four-scale controllers have not been run under the default margin, so we do not yet know how much of the gain belongs to the learned corrections.
+A separate check reached the expert setting on **25,344 of 25,346 starts without reading the pixels**. The simulator reports when a move crosses the recorded grid. Its expert target sits in the middle. Counting steps from the edges is enough to locate it. This result identifies a limitation of the benchmark. The image controllers never use that flag to choose moves.
 
-[Replay a run](control-study/Replay.html) · [Video, controller at 1:04](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Executed notebook](control-study/Control%20study.ipynb) · [Protocol](control-study/Protocol.md) · [Results](control-study/controller-results/overall.csv) · [Challenge 3.25 simulator](https://github.com/zzy-kevin/SEM-FASTGym)
+[Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
+
+![Exact-stop rates by image budget and gains and losses at 25 images for each date.](margin-study/budget.svg)
+
+## What changes the result?
+
+The search used the same four-scale score and step sizes in both arms at 25 images. With only unit steps, the apparent gain rose to 19.85 points. Restricting the comparison to starts at least two steps from each edge reversed the main result to a loss of 7.14 points. [Paired comparisons](margin-study/results/deltas.csv) · [Code](margin-study/efficient.py)
+
+To check the new study without raw images, use Python 3.12 with NumPy. The first command recomputes 4,967,816 outcomes from saved episode records. The second verifies how many moves the boundary check needs at every budget.
+
+```sh
+python -I -B margin-study/analyze.py
+python -I -B margin-study/geometry.py
+```
+
+## Earlier study on a sample of starts
+
+[Replay a run](control-study/Replay.html) · [Executed notebook](control-study/Control%20study.ipynb) · [Earlier protocol](control-study/Protocol.md) · [Earlier results](control-study/controller-results/overall.csv)
 
 ![With acquisition dates held out, on 1,280 paired simulator starts both methods succeeded on 364, only the hybrid on 455, only local search on 61, and neither on 400.](docs/paired-stops.svg)
 
@@ -30,7 +47,7 @@ With date holdouts the hybrid made 448 wrong stops and left the allowed area 13 
 
 Under the default margin, all five methods missed every one of the 64 starts on August 27. Under hard limits the four-scale search reached 33 of them and the four-scale hybrid 24. [Inspect volumes 16 and 17](control-study/controller-results/fields.csv)
 
-The last two rows come from a separate study of all 25,346 recorded starts, restricted here to the same 1,280. We chose the four-scale score after seeing these volumes. [The script that prints these rows and intervals](all-starts/same_starts.py)
+The last two rows were absent from the original default-margin comparison. They come from a separate study of all 25,346 recorded starts, restricted here to the same 1,280. We chose the four-scale score after seeing these volumes. [The script that prints these rows and intervals](all-starts/same_starts.py)
 
 ## What this does not show
 
@@ -38,7 +55,7 @@ The last two rows come from a separate study of all 25,346 recorded starts, rest
 - Performance on unseen specimens. The dataset does not identify which volumes share a specimen, so neither split establishes it.
 - A ranking of published methods. The Ong and MAPFoSt rows are our adaptations. A matched comparison with the complete upstream tuned baselines and five-fold RL agent remains open.
 - Tolerance to small errors. Success requires an exact match on all three axes, so a stop one step away counts as a failure.
-- What the learned corrections add to a better sharpness score under the default margin. That run is the next test.
+- Transfer of the tuned search to a microscope with different margins, travel costs or a target away from the centre.
 
 ## Check it yourself
 
@@ -82,6 +99,7 @@ There is a shortcut under this rule. Each grid is centred on the expert setting.
 
 | Path | Contents |
 |---|---|
+| `margin-study/` | Default margin, 25,346 starts, seven budgets, 28 arms, geometry check and interactive comparison |
 | `control-study/` | The 40-volume controller study: protocol, code, per-start results, replay and notebook |
 | `all-starts/` | The exploratory study of all 25,346 starts under hard limits, with nine policies |
 | `benchmark/` | The earlier blocked-move pilot on eight fields, with its evidence and older copies of the video and report |
@@ -92,10 +110,10 @@ There is a shortcut under this rule. Each grid is centred on the expert setting.
 
 ## Earlier pilot and presentation
 
-The [video](pitch/Project%20video.mp4), [transcript](pitch/Transcript.md), [subtitles](pitch/Narration.srt) and [report](pitch/Scientific%20summary.pdf) cover the pilot and the 1,280-start comparison. They predate the all-starts study. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
+The [video](pitch/Project%20video.mp4), [transcript](pitch/Transcript.md), [subtitles](pitch/Narration.srt) and [report](pitch/Scientific%20summary.pdf) cover the new default-margin experiment. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
 
 ## Data and contributions
 
 The [SEM-FASTGym V1.0 data](https://doi.org/10.5281/zenodo.25042491) and adapted images are from Zhang et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Pinned simulator](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [MIT notice](benchmark/screen/evidence/upstream/LICENSE). No additional licence has been granted for the original project code. To cite this work, use [CITATION.cff](CITATION.cff).
 
-The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
+The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence, the new protocol, scoring code and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
