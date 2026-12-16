@@ -4,6 +4,8 @@ Rohitdutt Pujari · FAU Erlangen · solo entry · Microscopy Hackathon 3, challe
 
 **Should a microscope spend some of its image budget on learned corrections?** At a limit of 25 images, adding corrections to a tuned search increased exact stops from **64.93% to 69.18%** in SEM-FASTGym. The gain fell short of the five points we required and reversed on three of seven acquisition dates. Both controllers started from every recorded position in the same 40 volumes. We averaged the rates across volumes.
 
+**A better candidate emerged in the secondary comparisons.** With fixed unit steps, the four-scale hybrid reached **79.07%**. It beat the selected search on six dates and lost 26.82 points on 27 August. This comparison changes the step schedule as well as the corrections. We identified it after seeing the results. It needs a new test. [Date-by-date comparison](margin-study/results/posthoc.csv)
+
 A separate check reached the expert setting on **25,344 of 25,346 starts without reading the pixels**. The simulator reports when a move crosses the recorded grid. Its expert target sits in the middle. Counting steps from the edges is enough to locate it. This result identifies a limitation of the benchmark. The image controllers never use that flag to choose moves.
 
 [Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)

@@ -8,7 +8,7 @@ At **25 images**, the hybrid reached the expert focus and both stigmator setting
 
 ## What changes a decision?
 
-If a 25-image limit is flexible, first try the tuned search at 30 images in this simulator. It reached 72.69%, the first tested search budget to match or exceed the hybrid at 25. The 15-image result suggests testing short runs on new specimens. The sample of budgets cannot establish the fewest images needed. Each budget has its own search selection.
+On a new specimen I would test the unit-step hybrid against the selected search. If the limit is flexible, compare it with the tuned search at 30 images in this simulator. It reached 72.69%, the first tested search budget to meet or exceed the primary hybrid’s 69.18% at 25. It fell short of the secondary hybrid’s 79.07%. The 15-image result suggests testing short runs on new specimens. The sample of budgets cannot establish the fewest images needed. Each budget has its own search selection.
 
 | Cap | Search | With learned corrections |
 |---:|---:|---:|
@@ -34,7 +34,9 @@ The gain at 25 was **2.44 points smaller** than at 50. The equal-date estimate a
 | Mean image charges, equal volume weight | 22.64 | 23.30 |
 | Within one step per axis, equal volume weight | 79.88% | 87.79% |
 
-The hybrid rescued 5,364 starts and spoiled 3,618. For 4,162 starts at least two steps from each face, it lost **7.14 points**. On the other 21,184 it gained **6.40 points**. The pre-run starting position defines these groups. Conditioning instead on whether either controller visited the synthetic margin also changes the sign, but this depends on their actions. Neither comparison establishes a causal mechanism. Under the distance-sensitive charge the primary gain fell to 2.42 points.
+The hybrid rescued 5,364 starts and spoiled 3,618. For 4,162 starts at least two steps from each face, it lost **7.14 points**. On the other 21,184 it gained **6.40 points**. The pre-run starting position defines these groups. Conditioning instead on whether either controller visited the synthetic margin also changes the sign, but this depends on their actions. Neither comparison establishes a causal mechanism. When the search had to complete its sweep for success to count, the gain fell to 0.84 points. At least one policy encountered a synthetic frame on 21,621 starts, with +6.07 points there and −4.76 points on the remaining 3,725. These groups can differ in difficulty.
+
+Under the distance-sensitive charge the primary gain stayed positive at 25 (+2.42 points). We reused the camera-selected schedules. The hybrid fell from 35.70% at 20 to 17.21% at 25 as the schedule changed. Treat this as a check of direction, since we did not tune for this other cost.
 
 ### A stronger baseline changes the conclusion
 
@@ -47,9 +49,13 @@ The training dates always selected four scales and steps of two then one at 25. 
 | Half resolution | 52.77% | 77.55% |
 | Four scales | 59.23% | 79.07% |
 
-The four-scale unit-step pair gained 19.85 points. Its hybrid also outperformed the primary hybrid. Selecting this pair after inspecting the table would change the question. It is a candidate for a fresh test. The gap between blur and decimation also cautions against attributing all benefits to smoothing.
+The four-scale unit-step pair gained 19.85 points on average and improved six dates. The unit-step hybrid had the highest exact rate among image methods at every tested cap from 20 through 50. Its hybrid also outperformed the primary hybrid. Selecting this pair after inspecting the table would change the question. It is a candidate for a fresh test. The gap between blur and decimation also cautions against attributing all benefits to smoothing.
 
-Two tuned upstream algorithms used the same training dates and 96 starts per training volume. At 25, hill climb reached 4.05% with charged camera moves and 9.60% under its query harness. Coordinate sweep reached 14.36% in both. The charged adapter moves to each requested setting and returns to the answer, without adding our budget guard. Hill climb ran out of budget on 22,275 starts with charges and 19,957 under the query harness. These are implementation-specific outcomes. We did not retrain the upstream five-fold RL agent or compare the full suite.
+After inspecting the sweep we compared the fixed unit-step hybrid against the selected search at 25. This [exploratory contrast](results/posthoc.csv) gives **+14.14 points** (79.07% versus 64.93%), with 5,997 paired wins and 2,344 losses. The unit-step hybrid averaged 19.81 images and exited 262 times. Six dates improved. On 27 August it lost 26.82 points. This changes two parts of the controller at once. Rebuild the table with `python -I -B margin-study/posthoc.py`. The table was outside the original analysis plan.
+
+The shuffled jump arms exited on 14,405 and 9,650 starts respectively. Passing these controls does not isolate the information in the images. Even the training-selected search can lose to a fixed schedule. At cap 20 the unit-step four-scale search achieved 41.03% against its 36.03%.
+
+Two tuned upstream algorithms used the same training dates and 96 starts per training volume. At 25, hill climb reached 4.05% with charged camera moves and 9.60% under its query harness. Coordinate sweep reached 14.36% in both. Unlike the cached search, the adapter charges for repeat queries. The charged adapter moves to each requested setting and returns to the answer, without adding our budget guard. Hill climb ran out of budget on 22,275 starts with charges and 19,957 under the query harness. These are implementation-specific outcomes. We did not retrain the upstream five-fold RL agent or compare the full suite.
 
 ## A benchmark check that needs no pixels
 
@@ -96,4 +102,4 @@ Each [episode archive](results/episodes) stores a `results` array indexed by bud
 
 The suffix H adds corrections. raw, half, blur and multi use unit steps. legacy and old4 use the earlier guarded search. swap and swap4 transfer learned commands from a different start. random replaces them with seeded random commands. probe keeps the probes but zeros the prediction. two uses corrections alone. stay stops immediately. blind attempts extreme jumps. axis charges for travel. The _cam and _up suffixes separate camera and query rules.
 
-The protocol and policy code were locked before the full sweep. The dataset, earlier tests and score choices were already familiar. The native audit, summaries and illustrations came later. See the [simulator revision](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) and [data credit](../README.md#data-and-contributions).
+The protocol and policy code were locked before the full sweep. The dataset, earlier tests and score choices were already familiar. The native audit, summaries, analytic check and illustrations came later and are outside the pre-run code lock. At 25, native replay covered 480 of 50,692 primary trajectories plus the boundary diagnostic. Other new arms and budgets used the tables. See the [simulator revision](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) and [data credit](../README.md#data-and-contributions).
