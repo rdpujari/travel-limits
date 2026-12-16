@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Travel Limits: SEM autofocus and astigmatism control on SEM-FASTGym"
+abstract: "A simulator study for Microscopy Hackathon 3, challenge 3.25. It compares local search, two adapted published methods and a controller that applies learned corrections before searching, on the same recorded starts in SEM-FASTGym."
+authors:
+  - family-names: Pujari
+    given-names: Rohitdutt
+    affiliation: "FAU Erlangen"
+repository-code: "https://github.com/rdpujari/travel-limits"
+keywords:
+  - scanning electron microscopy
+  - autofocus
+  - astigmatism
+  - benchmark
+  - SEM-FASTGym
