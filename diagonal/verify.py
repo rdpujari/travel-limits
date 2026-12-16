@@ -169,7 +169,7 @@ def verify(out,write=False,rerun=False):
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Run without -O')
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('out',type=Path,nargs='?',default=HERE/'results')
+    ap.add_argument('out',type=Path,nargs='?',default=ROOT/'repeat')
     ap.add_argument('--write',action='store_true')
     ap.add_argument('--rerun',action='store_true')
     args=ap.parse_args()

@@ -31,11 +31,14 @@ def main():
         raise SystemExit('Unit tests failed')
     execute('equal_tuning/verify.py')
     execute('bridge/check_bridge.py')
+    execute('diagonal/provenance.py')
+    execute('diagonal/verify.py')
     checked=json.loads((ROOT/'limit_guard'/'checked.json').read_bytes())
     assert checked['commands_sha256']==hashlib.sha256((ROOT/'limit_guard'/'commands.npz').read_bytes()).hexdigest()
     assert checked['recovered']==11125 and checked['previous_hits_lost']==11367
     if args.full:
         execute('limit_guard/replay_check.py')
+        execute('diagonal/reference.py')
     print('Checks passed. Archived trajectories and software tests only.')
 
 

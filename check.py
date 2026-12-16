@@ -52,3 +52,18 @@ with tempfile.TemporaryDirectory(prefix='mlm3-') as tmp:
         print('512 starts: 350/429/434 correct under clamp and 429 for each under margin.',flush=True)
     subprocess.run([sys.executable,'-I','-B','-X','utf8','verify.py'],cwd=staged,check=True)
 print('Verified the archived benchmark in a temporary working copy.')
+
+# This route checks the integrity of the new archive with the standard library.
+# verify.py validates the actual paths, measurements, selection and contrasts.
+diag=root/'diagonal'
+receipt=diag/'repeat'
+subprocess.run([sys.executable,'-I','-B',str(diag/'provenance.py')],check=True)
+def data(name):
+    return json.loads((receipt/name).read_bytes())
+for name,value in data('lock.json')['sha256'].items():assert digest(root/name)==value,name
+assert data('START.json')['lock']==digest(receipt/'lock.json')
+for name,value in data('done.json')['files'].items():assert digest(receipt/name)==value,name
+assert data('baseline.json')['checked']==163840 and data('baseline.json')['mismatches']==0
+assert len(list(receipt.glob('*/vol_*.npz')))==80
+assert data('decision.json')['interaction_gate_passed']==all(data('decision.json')['25']['gates'].values())
+print('Verified diagonal input and receipt hashes. Use verify.py for numerical verification.')
