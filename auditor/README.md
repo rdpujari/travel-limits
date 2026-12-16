@@ -1,5 +1,7 @@
 # How much do travel limits reveal?
 
+**Scope.** The observer knows the sampling design and static relative bounds. Every legal destination must be reachable in one charged request. Reset costs one request. This model excludes sequential boundary flags, restricted actuator motion and past episodes. A PASS only tests the chosen final-stop threshold. Check visitation separately. At budget one, only the starting point can be visited or selected.
+
 This command estimates how often someone who knows the sampling design and travel limits could stop at the expert setting without reading a pixel. It also calculates the probability that a blind route could **visit** the target. An instrument might pass through the right setting without knowing to stop.
 
 Run inside this directory with Python 3.11 or later. No third-party packages are required.

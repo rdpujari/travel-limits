@@ -42,15 +42,18 @@ assert not t.error
 t.button_group(key="view").set_value("equal")
 check()
 assert "0.43" in t.metric[0].value and t.metric[2].value=='4 of 7'
+assert any("Only volume 01" in c.value for c in t.caption)
 t.slider(key="eqtarget").set_value(63)
 t.slider(key="eqstart").set_value(0)
 check()
 t.selectbox(key="eqdate").set_value("2026-08-27")
 check()
-assert all(t.selectbox(key="eqvol").value!=v for v in ['vol_01'])
+assert t.selectbox(key="eqvol").value in ('vol_16','vol_17')
+assert any("Coordinates only" in i.value for i in t.info)
 t.button_group(key="view").set_value("native")
 check()
 assert '183' in t.info[0].value
+assert any("Diagnostic failure case" in c.value for c in t.warning)
 for setting in ('strict','clamp','open'):
     t.radio(key="rlenv").set_value(setting)
     check()

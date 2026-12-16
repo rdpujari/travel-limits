@@ -13,7 +13,17 @@ def read(p):return json.loads(p.read_bytes())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def compare(out,write=False):
     if not __debug__:raise SystemExit('Enable assertions')
-    for f,h in read(out/'lock.json')['sha256'].items():assert sha(R/f)==h,f
+    for f,h in read(out/'lock.json')['sha256'].items():
+        src=R/f
+        if f=='limit_guard/guard.py' and h=='a11c5351976702b2cbf2812cd3387aead8fa0f634b2ef8f091fd99780e976cda':
+            # The frozen actor used only Bounds. Preserve the entire old file
+            # and require that the live movement implementation is identical.
+            original=P/'guard_original.py.txt'
+            def bounds_source(p):
+                return p.read_bytes().split(b'from operator import index')[1].split(b'class Result:')[0]
+            assert bounds_source(src)==bounds_source(original)
+            src=original
+        assert sha(src)==h,f
     for f,h in read(out/'done.json')['files'].items():assert sha(out/f)==h,f
     moves=read(UP/'pretrained/plain47_64_64_32/deploy_meta.json')['moves']
     moves={int(idx):tuple(d if i=='ZXY'.index(axis) else 0 for i in range(3)) for idx,(axis,d) in moves.items()}

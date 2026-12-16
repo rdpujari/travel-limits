@@ -151,6 +151,7 @@ def scrub(key, n, default=1):
 
 
 def select_volume(prefix):
+    st.caption("Only volume 01 has bundled SEM images. Other volumes show recorded coordinates unless SEM_DATA points to the complete V1.0 dataset. Replays use saved scores and corrections. New volumes need feature extraction and inference.")
     meta=metadata()
     a,b=st.columns(2)
     date=a.selectbox("Acquisition date",["All dates",*sorted(set(meta.values()))],key=prefix+"date")
@@ -241,7 +242,7 @@ def equal():
                       "Score":("Raw","Half","Blur","Multiscale")[config//3],
                       "Steps":("1","2 → 1","3 → 1")[config%3]})
     st.dataframe(pd.DataFrame(stats),width="stretch",hide_index=True)
-    st.caption("Costs and training choices refer to the selected volume. Tuned classical chose the four-scale score on every fold. Zero correction still pays for eligible probe pairs.")
+    st.caption("Costs and choices refer to this volume. Classical selected the four-scale score and steps 2 then 1 on every fold, matching the restricted four-scale arm. Zero correction pays for eligible pairs and landings. Its mean cost across dates was 16.14 requests versus 13.82 for the hybrid.")
     with st.expander("Seven paired differences and omission test"):
         st.dataframe(pd.DataFrame([{"Date":day,"Hybrid %":round(t["hybrid"]["exact_pct"],3),
                          "Search %":round(t["classical"]["exact_pct"],3),"Difference (pp)":round(t["delta_pp"],3),
@@ -267,6 +268,7 @@ def equal():
 
 def native():
     st.subheader("When does the RL guard hurt accuracy?")
+    st.warning("Diagnostic failure case. At margin two, the original actor reached 555/640 exact stops. Clipping and stopping on a fully blocked step reached 372/640. This rule is unsuitable for deployment.")
     st.caption("Upstream 50-acquisition simulator · 16 seeded starts per volume · 40 volumes. The pretrained RL actor saw all 40. These results belong to a different experiment from the 25-request comparison.")
     data=read_json(BR/"comparison.json")
     mode=st.radio("Boundary rule",list(ENV),format_func=ENV.get,horizontal=True,key="rlenv")
@@ -323,7 +325,7 @@ def calculate(design,width,budget,threshold):
 
 def audit_page():
     st.subheader("How much does the geometry reveal?")
-    st.caption("The observer knows the design and relative bounds. No microscope pixels, boundary-crossing feedback or previous episodes enter this calculation.")
+    st.caption("Static bounds only. Each legal destination must be reachable in one request. This calculation excludes pixels, sequential boundary feedback and previous episodes.")
     left,right=st.columns([1,1.5],gap="large")
     with left:
         labels={"balanced":"Balanced target and start","wall":"One shortened wall","translated":"Translated window",

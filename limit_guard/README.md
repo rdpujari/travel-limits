@@ -19,6 +19,8 @@ For the study policy, `run_search(acquire, score, limits, correction=..., steps=
 
 ## Verification
 
+An invalid score (including NaN or infinity) yields `measurement_failure` at the attempted position. The attempt costs one request. No subsequent return or retry is issued. Check the reason before accepting a position. Callback exceptions propagate to the caller. The only exception is an out-of-grid IndexError on a subsequent unguarded offline acquisition, which signals an exit. A clipped zero step is a limit event. It gives no evidence that the image is in focus.
+
 Run from the repository root with NumPy installed.
 
 ```sh

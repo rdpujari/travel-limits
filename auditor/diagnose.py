@@ -80,13 +80,13 @@ def diagnose(cases,budget=25,maximum=0.02):
                 centered+=w
             yield lo,hi,y,w
     a=audit(stream(),budget)
-    base=float(max(blind.values())/sum(blind.values()))
+    base=float((blind[(0,0,0)] if budget==1 else max(blind.values()))/sum(blind.values()))
     a.update(threshold=maximum,verdict='PASS' if a['blind_stop']<=maximum else 'FAIL',
              centered_mass=float(centered/sum(blind.values())),
              unique_target_mass=a['support_mass'].get(1,0.0),
              best_constant_guess=base,
              information_gain=max(0.0,a['blind_stop']-base) if budget>1 else None,
-             scope='Static bounds only. No pixel or sequential feedback. Initial frame charged.')
+             scope='Static relative bounds only. Every legal destination costs one request. No pixel or sequential feedback. Initial frame charged.')
     return a
 
 

@@ -42,3 +42,46 @@ class LimitTests(unittest.TestCase):
             self.assertEqual(tuple(calls),r.path)
             self.assertEqual(calls[-1],r.position)
             if cap>=4:self.assertIn('clipped landing',r.operations)
+
+    def test_bad_score_on_every_operation(self):
+        opts=dict(limits=self.box,correction=lambda a,b:(1,0,0))
+        clean=run_search(lambda p:p,lambda p:-sum(map(abs,p)),**opts)
+        self.assertIn('return',clean.operations)
+        for bad in (float('nan'),float('inf'),-float('inf'),None,True):
+            for i in range(clean.requests):
+                calls=[]
+                def acquire(q):
+                    calls.append(q)
+                    return q
+                r=run_search(acquire,lambda p: bad if len(calls)==i+1 else -sum(map(abs,p)),**opts)
+                self.assertEqual(r.reason,'measurement_failure')
+                self.assertEqual(r.position,clean.path[i])
+                self.assertEqual(tuple(calls),clean.path[:i+1])
+                self.assertEqual(r.requests,i+1)
+
+    def test_callback_errors_abort_without_retry(self):
+        for fail in ('acquire','score','correct'):
+            calls=[]
+            def callback(kind,value):
+                calls.append(kind)
+                if kind==fail:raise OSError(kind)
+                return value
+            with self.assertRaisesRegex(OSError,fail):
+                run_search(lambda p:callback('acquire',p),lambda p:callback('score',0),
+                           self.box,correction=lambda a,b:callback('correct',ZERO))
+            self.assertEqual(calls[-1],fail)
+            self.assertEqual(calls.count(fail),1)
+
+    def test_blocked_partial_and_reversal(self):
+        p=self.box.upper
+        self.assertEqual(self.box.step(p,(2,0,0),outside='clip'),ZERO)
+        self.assertEqual(self.box.step(p,(1,-1,2),outside='clip'),(0,-1,0))
+        self.assertEqual(self.box.step(p,(-1,0,0)),(-1,0,0))
+        self.assertIsNone(self.box.step(p,(2,0,0),outside='skip'))
+
+    def test_optimum_on_face_or_corner(self):
+        for target in [self.box.lower,self.box.upper,(2,0,1),(0,-3,0)]:
+            r=run_search(lambda p:p,lambda p:-sum((a-b)**2 for a,b in zip(p,target)),
+                         self.box,cap=50)
+            self.assertEqual((r.position,r.reason),(target,'fixed'))
+            self.assertTrue(all(self.box.contains(p) for p in r.path))

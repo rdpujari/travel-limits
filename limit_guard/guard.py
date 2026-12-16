@@ -1,5 +1,7 @@
 """Controller-side checks on three integer axes. No hardware commands or interlocks."""
 from dataclasses import dataclass
+from math import isfinite
+from numbers import Real
 from operator import index
 
 ZERO=(0,0,0)
@@ -98,6 +100,7 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
     travel=0
     cur=ZERO
     class Outside(Exception): pass
+    class InvalidScore(Exception): pass
     def pay(q,operation):
         nonlocal travel
         if len(path)>=cap or (limits is not None and not limits.contains(q)):
@@ -111,7 +114,10 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
         except IndexError as e:
             if limits is not None or len(path)==1: raise
             raise Outside from e
-        known[q]=score(frame)
+        value=score(frame)
+        if isinstance(value,bool) or not isinstance(value,Real) or not isfinite(value):
+            raise InvalidScore
+        known[q]=value
         return frame
 
     def stop(reason):
@@ -119,8 +125,8 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
             pay(cur,'return')
         return Result(path[-1],reason,tuple(path),tuple(ops),travel)
 
-    pay(ZERO,'initial')
     try:
+        pay(ZERO,'initial')
         if correction is not None or probe_only:
             for _ in range(2):
                 lo,hi=plus(cur,(-1,0,0)),plus(cur,(1,0,0))
@@ -158,4 +164,8 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
         return stop('fixed')
     except Outside:
         return stop('exit')
+    except InvalidScore:
+        # The attempted acquisition has already cost one request. Never move
+        # again or label this position converged after losing a measurement.
+        return Result(path[-1],'measurement_failure',tuple(path),tuple(ops),travel)
 

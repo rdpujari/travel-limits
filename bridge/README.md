@@ -1,5 +1,9 @@
 # Check the pretrained RL policy with the official simulator
 
+**Diagnostic failure case.** With margin two, clipping and stopping on a fully blocked action lost 183 previously correct stops (555/640 to 372/640). The adapter also removes access to synthetic exterior images. This experiment cannot isolate those two effects. Do not use this stopping rule as an operational recommendation.
+
+The original guard source is preserved in `guard_original.py.txt` under its original lock. The verifier checks the entire archived file and compares the movement code with the current module. The later invalid-score check applies to scalar search only. The RL adapter calls Bounds.
+
 This diagnostic uses the bundled [SEM-FASTGym source](../benchmark/screen/evidence/upstream/README.md) at the project's recorded revision and the all-40 ONNX deployment bundle. [Data and attribution](https://doi.org/10.5281/zenodo.25042491). The actor has seen all 40 volumes. A difference between policies on these starts cannot establish transfer to new materials.
 
 | Setting | Standard-protocol diagnostic | Equal-tuning study |

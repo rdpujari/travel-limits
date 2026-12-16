@@ -20,6 +20,13 @@ class AuditTests(unittest.TestCase):
         ElementTree.fromstring(svg(out))
         with self.assertRaises(ValueError):list(grids([dict(spec,target=[1,0,0])]))
 
+    def test_one_request_forces_initial_stop(self):
+        spec=dict(lower=[0,0,0],upper=[1,0,0],step=[1,1,1],target=[1,0,0],starts=[[[0,0,0],1]])
+        out=diagnose(grids([spec]),budget=1)
+        for k in ('best_constant_guess','blind_stop','blind_visit'):
+            self.assertEqual(out[k],0)
+        self.assertEqual(out['unique_target_mass'],1)
+
     def test_arbitrary_start_probabilities(self):
         s=dict(lower=[0,0,0],upper=[1,0,0],target=[0,0,0],step=[1,1,1],
                starts=[[[0,0,0],3],[[1,0,0],1]])
