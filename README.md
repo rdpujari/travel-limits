@@ -2,6 +2,24 @@
 
 Rohitdutt Pujari · FAU Erlangen · solo entry · Microscopy Hackathon 3, challenge 3.25 · December 2026
 
+## Run the interactive SEM control laboratory
+
+Use Python 3.12 in a separate environment. Install the viewer dependencies once with `python -m pip install -r requirements.txt`. From the repository root, start the offline app with one command.
+
+```sh
+streamlit run app.py
+```
+
+Open the loopback address printed by Streamlit. Try request seven, then switch on the limit guard. The app includes all 343 original PNGs from volume 01 and trajectories for all 40 regions. Set `SEM_DATA` to an extracted V1.0 directory for additional recorded frames. The optional [Windows lock file](lab_data/windows-py312.lock) lists the versions used for the clean-environment test.
+
+[Equal-tuning protocol](PREREGISTRATION_325_EQUALTUNING.md) · [Reproduction commands](equal_tuning/README.md) · [Geometry auditor](auditor/README.md) · [Limit guard](limit_guard/README.md) · [50-request simulator check](bridge/README.md)
+
+Run `python -I -B verify.py` for the latest comparison and `python -I -B verify.py --full` to include the 160,440 one-wall replay checks. The original `python -I -B check.py` verifies the earlier benchmark. Run `python -I -B lab_data/test_app.py` to test the interface with the raw dataset disconnected.
+
+The 25-request hybrid uses learned corrections and local search. The 50-request RL actor trained on all 40 volumes. They use different methods and boundary rules. Both run in simulation. Codex implemented these additions. The [laboratory data](lab_data/vol_01.zip) contains unaltered frames renamed by lattice offset from [Zhang et al., SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Earlier default-margin experiment
+
 **Should a microscope spend some of its image budget on learned corrections?** At a limit of 25 images, adding corrections to a tuned search increased exact stops from **64.93% to 69.18%** in SEM-FASTGym. The gain fell short of the five points we required and reversed on three of seven acquisition dates. Both controllers started from every recorded position in the same 40 volumes. We averaged the rates across volumes.
 
 **A better candidate emerged in the secondary comparisons.** With fixed unit steps, the four-scale hybrid reached **79.07%**. It beat the selected search on six dates and lost 26.82 points on 27 August. This comparison changes the step schedule as well as the corrections. We identified it after seeing the results. It needs a new test. [Date-by-date comparison](margin-study/results/posthoc.csv)
