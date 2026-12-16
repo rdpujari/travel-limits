@@ -8,6 +8,10 @@ Rohitdutt Pujari · FAU Erlangen · solo entry · Microscopy Hackathon 3, challe
 
 A separate check reached the expert setting on **25,344 of 25,346 starts without reading the pixels**. The simulator reports when a move crosses the recorded grid. Its expert target sits in the middle. Counting steps from the edges is enough to locate it. This result identifies a limitation of the benchmark. The image controllers never use that flag to choose moves.
 
+**Does the source of a probe image matter?** On 3,424 starts one step inside a focus face, we replaced one recorded image with a reconstruction for the first learned move only. The mean remaining error fell by 0.502 grid steps across seven dates. We have no recorded counterpart outside the grid, so this test cannot estimate the effect of the simulator's full margin. [Inspect the pairs](diagnostics/Probe%20325/README.md) · [Two-page report](diagnostics/Probe%20325/Probe%20report.pdf)
+
+One calibration stopped abnormally. A double-precision refit preserved all 50 affected primary moves. In one of 200 extra noise trials it changed a move and both searches missed the target. [Calibration audit](diagnostics/Calibration%2002/README.md)
+
 [Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
 
 ![Exact-stop rates by image budget and gains and losses at 25 images for each date.](margin-study/budget.svg)
@@ -21,6 +25,8 @@ To check the new study without raw images, use Python 3.12 with NumPy. The first
 ```sh
 python -I -B margin-study/analyze.py
 python -I -B margin-study/geometry.py
+python -I -B "diagnostics/Probe 325/audit.py"
+python -I -B "diagnostics/Calibration 02/verify.py"
 ```
 
 ## Earlier study on a sample of starts
