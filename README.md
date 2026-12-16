@@ -8,9 +8,7 @@ In a later exploratory test under hard travel limits, a search that used a four-
 
 [Replay a run](control-study/Replay.html) · [Video, controller at 1:04](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Executed notebook](control-study/Control%20study.ipynb) · [Protocol](control-study/Protocol.md) · [Results](control-study/controller-results/overall.csv) · [Challenge 3.25 simulator](https://github.com/zzy-kevin/SEM-FASTGym)
 
-![On 1,280 paired simulator starts, both methods succeeded on 379, only the hybrid on 501, only local search on 46, and neither on 354.](docs/paired-stops.svg)
-
-The figure shows the five volume folds under the default margin: 880 exact stops for the hybrid and 425 for local search.
+![With acquisition dates held out, on 1,280 paired simulator starts both methods succeeded on 364, only the hybrid on 455, only local search on 61, and neither on 400.](docs/paired-stops.svg)
 
 ## Results on the same 1,280 starts
 

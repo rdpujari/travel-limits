@@ -2,7 +2,7 @@
 
 What happens to SEM autofocus and astigmatism correction when a movement request reaches the end of the recorded volume? This is a simulator diagnostic. The released actor saw all volumes in training. There is no claim of performance on unseen materials or a physical instrument.
 
-## Private rehearsal copy
+## Earlier pilot
 
 The replay always uses a hard limit. The setting controls both tables below it. Compare each start using its field and three starting coordinates. With a hard limit, 84 baseline timeouts became correct stops and five became wrong stops after immediate reversal. Against retry, reversal converted three wrong stops and two timeouts into correct stops. Five improvements over retry came from only three of eight fields. In the margin setting all three actor variants gave identical outcomes.
 
