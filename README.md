@@ -12,6 +12,16 @@ A separate check reached the expert setting on **25,344 of 25,346 starts without
 
 One calibration stopped abnormally. A double-precision refit preserved all 50 affected primary moves. In one of 200 extra noise trials it changed a move and both searches missed the target. [Calibration audit](diagnostics/Calibration%2002/README.md)
 
+## What if the target is away from the midpoint?
+
+We moved one travel limit and replayed the same 40,110 starting cases using recorded frames only. The hybrid went from **76.37% exact on the full grid to 47.94%**. Search alone went from **73.80% to 67.75%**. Each percentage gives equal weight to seven acquisition dates. Both controllers used a 25-request cap. This separate test uses familiar volumes and custom limits.
+
+The hybrid lost 11,367 previous successes. In 7,961 of those runs, the first unsupported request came during local search after the learned corrections. Providing both controllers with the travel limits prevented exits. The modified hybrid reached 79.01%, while the training-selected search reached 82.47%.
+
+The design also exposed a shortcut. A controller that knows how we moved the wall can narrow the answer to two settings. Scoring those two images solved every case in at most four requests. That advantage depends on the test construction.
+
+[Study and data](diagnostics/Window%20325/README.md) · [Download the interactive replay](diagnostics/Window%20325/Replay.html) · [Date comparisons](diagnostics/Window%20325/results/contrasts.csv) · [Design review](diagnostics/Window%20325/Review.md)
+
 [Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
 
 ![Exact-stop rates by image budget and gains and losses at 25 images for each date.](margin-study/budget.svg)
@@ -27,6 +37,8 @@ python -I -B margin-study/analyze.py
 python -I -B margin-study/geometry.py
 python -I -B "diagnostics/Probe 325/audit.py"
 python -I -B "diagnostics/Calibration 02/verify.py"
+python -I -B "diagnostics/Window 325/summarize_window.py" --check
+python -I -B "diagnostics/Window 325/verify.py"
 ```
 
 ## Earlier study on a sample of starts
