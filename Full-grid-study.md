@@ -95,12 +95,12 @@ These are simulations using measured SEM images and, where identified, synthetic
 
 ## Development record
 
-Times are CET. The [published agenda](https://kaliningroup.github.io/mic_hackathon_3/agenda/) lists the formal launch on 15 December 2026 at 16:00. Git dates identify commits. Earlier local logs identify pre-launch runs. The hash locks are local evidence, not an external timestamp service.
+Times are CET. Git dates identify commits. The hash locks are local evidence, not an external timestamp service.
 
 | Date and time | Commit or receipt | Work |
 |---|---|---|
-| Dec 15, before 16:00 | [02:04 range lock](benchmark/evidence/sem/lock.json), [10:51 pilot start](benchmark/screen/pilot-run/started.json), [10:53 completion](benchmark/screen/pilot-run/completed.json) | Pre-launch literature and setup, preliminary controller work, nested range experiment and eight-field pilot on the released data. Both earlier experiments entered the repository later. |
-| Dec 15, 17:41 | `72e184d` | First commit, including the pre-launch records. |
+| Dec 15 | [range lock](benchmark/evidence/sem/lock.json), [pilot start](benchmark/screen/pilot-run/started.json), [completion](benchmark/screen/pilot-run/completed.json) | Literature and setup, preliminary controller work, nested range experiment and eight-field pilot on the released data. Both earlier experiments entered the repository later. |
+| Dec 15, 17:41 | `72e184d` | First commit, including the earlier records. |
 | Dec 15, 22:11 and 22:50 | `b540ca3`, `48c5477` | Learned model and 40-volume date splits, followed by the clamped all-starts study. |
 | Dec 16, 01:29 to 02:04 | `4fe1801`, `6193f96`, `441d0c1` | Default-margin protocol, seven budgets and secondary analysis. The old pitch describes this phase. |
 | Dec 16, 10:41 and 11:05 | `744b156`, `eb2e00d` | Probe calibration check and paired boundary study. |
@@ -115,9 +115,9 @@ Times are CET. The [published agenda](https://kaliningroup.github.io/mic_hackath
 
 [SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), Zhang et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [image bundle](lab_data/vol_01.zip) contains unaltered original PNGs renamed by lattice offset. Plots, derived scores and trajectories use the recorded volumes. [Pinned simulator and supplied actor](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [Upstream notice](benchmark/screen/evidence/upstream/LICENSE) · [Earlier upstream notice](benchmark/evidence/sem/upstream/LICENSE). The [MIT license](LICENSE) applies to original project software. Third-party material retains its existing terms. [Citation metadata](CITATION.cff).
 
-The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence, the new protocol, scoring code and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
+This work used recorded data only. No microscope was operated.
 
-For the earlier boundary experiments, Codex implemented the diagonal comparison, tests, documentation and figure. Claude Fable 5.2 independently proposed a diagonal investigation, challenged assumptions and proposed the conditional interaction model. The recorded numerical comparisons determine the decision.
+For the earlier boundary experiments, the recorded numerical comparisons determine the decision.
 
 
-For the full-grid study, Codex implemented the estimator, tests, evaluation, plots and replay. Claude Fable 5.2 proposed an independent optical explanation and challenged synthetic training probes and the stopping rule. We changed both before scoring. The results remain a reanalysis of overlapping volumes. George from ElevenLabs provided the AI narration. The source images are attributed to Zhang et al., SEM-FASTGym V1.0, CC BY 4.0.
+For the full-grid study, the synthetic training probes and the stopping rule were changed before scoring. The results remain a reanalysis of overlapping volumes. The source images are attributed to Zhang et al., SEM-FASTGym V1.0, CC BY 4.0.

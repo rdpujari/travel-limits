@@ -16,4 +16,4 @@ Here's a failure. The earlier search gets this one right. The new rule misses. A
 
 The next test needs independently recorded specimens. You can replay both outcomes and inspect every comparison in the project files.
 
-Narrated by George, ElevenLabs Eleven v4. All images are recorded SEM-FASTGym frames. The sequence illustrates offline replay. Timing is illustrative.
+All images are recorded SEM-FASTGym frames. The sequence illustrates offline replay. Timing is illustrative.

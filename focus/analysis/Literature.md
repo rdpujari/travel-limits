@@ -1,6 +1,6 @@
 # Which decisions changed after a literature search?
 
-I used Valency MCP Bond to look for earlier SEM autofocus methods, ways to judge image sharpness and evidence about calibration across microscopes. The logs preserve the queries, ranking and links. The controller runs without a language model or a literature service.
+I used Valency MCP Bond to look for earlier SEM autofocus methods, ways to judge image sharpness and evidence about calibration across microscopes. The logs preserve the queries, ranking and links. The controller runs without a literature service.
 
 ### Can a search reach the wrong peak?
 
@@ -37,6 +37,6 @@ I kept the number of calibration images fixed and tested two ways to choose the 
 
 From the project root, run `python -I -B literature.py` for the offline audit. It checks the stored citations and recomputes the 34/40 and 40/40 rankings. To repeat the local calibration analysis, run `python -I -B analysis/external/calibration_cost.py DATA_FOLDER new-cost` with archive 0 in DATA_FOLDER.
 
-For a fresh search, use a connected Valency client to call `semantic_search_papers` with the arguments in [Calibration.json](literature/Calibration.json). The archived query ran on the Valency MCP endpoint through Codex. The results can change over time.
+For a fresh search, use a connected Valency client to call `semantic_search_papers` with the arguments in [Calibration.json](literature/Calibration.json). The archived query ran on the Valency MCP endpoint. The results can change over time.
 
-An optional Python route uses the [official MCP SDK](https://github.com/modelcontextprotocol/python-sdk) and [Valency direct API instructions](https://docs.valency.io/guides/api/). In a personal environment with `mcp==1.30.0` and `VALENCY_TOKEN` set, run `python -I -B literature.py --live`. This contacts the server only on request. The script sends a public search query and prints citations. It leaves the experiment and saved evidence untouched. The Python transport was tested against a simulated HTTP exchange. The separate authenticated live check used the connected Codex client.
+An optional Python route uses the [official MCP SDK](https://github.com/modelcontextprotocol/python-sdk) and [Valency direct API instructions](https://docs.valency.io/guides/api/). In a personal environment with `mcp==1.30.0` and `VALENCY_TOKEN` set, run `python -I -B literature.py --live`. This contacts the server only on request. The script sends a public search query and prints citations. It leaves the experiment and saved evidence untouched. The Python transport was tested against a simulated HTTP exchange. The separate authenticated live check used a connected client.

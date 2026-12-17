@@ -53,7 +53,7 @@
   "analysis/literature/Calibration.json": "afe8c7251a34c6357ec2db127ca899a045ad88c0233e430b92d5e362d32f022f",
   "analysis/literature/First-searches.json": "5476938d85a81ab4dbb7afef5e365c69630582f81fad874a65203d3be2f6f80a",
   "analysis/literature/recheck.csv": "dccd9831305c8ce718b832a12ecd3bf13323f80916950a24f496b82ba609e040",
-  "analysis/Literature.md": "2755066acb003d07f70f2e0a0a3e78626ce9df7f6e87f45b46e9508426539232",
+  "analysis/Literature.md": "ef8cf605ba3e9183392e13e6c939ae5279ed30d5faec7091088db954075916dd",
   "analysis/Methods.md": "551821f2a752ba936a2cfc2b002a62a5a2183317a89de0beffd30082342312e4",
   "analysis/ppo/parity.json": "ed6d4ccec21900002a39e771933036713568a1e929be726e013524f87c5cf8df",
   "analysis/ppo/Protocol.md": "9095cac170caea4b65341294728f9fa39fdb85d388df3258a2fee3f8610a557c",
@@ -679,5 +679,5 @@
   "Results.html": "15b140fbd426743c7532a8bca151d4e92024c5b64d7a5b058dd90d38ca9af6fd",
   "Scientific summary.pdf": "67cde452a2b3384711eeeef8455be48b8ea6e061cfe7f55ada17a8c8c776e5cd",
   "stability.py": "af71ab648394427f0d0d7893ac4050fa05a5b966367c5ad795f5be8a0d8c3285",
-  "Transcript.md": "d954cd8594f5098b2fbf75734c4835820730a7a32bf37711b8729a336f0e3ffd"
+  "Transcript.md": "ed4f2dc252aa4769d22ef06e1800f88e35abdf0bfadb229b9d26096fca137bd3"
 }

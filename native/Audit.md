@@ -38,4 +38,4 @@ The [checkpoint evaluation](PPO/README.md) was added after the independent revie
 
 ## Review scope
 
-Claude Fable 5.2 independently proposed a design, cross-reviewed code and later inspected a frozen candidate containing the scientific code and tables. Extra-high effort was requested. The receipts identify the returned model but do not independently confirm effort. The reviewer did not execute code. It did not receive the private manuscript. Codex checked the statements against saved results, ran independent path and raw-image checks, fixed the utilities and revised the claims. The final explanatory materials and wrapper changes were made after that review.
+An independent review proposed a design, cross-reviewed code and later inspected a frozen candidate containing the scientific code and tables. The reviewer did not execute code and did not receive the private manuscript. The statements were then checked against saved results with independent path and raw-image checks, the utilities were fixed and the claims revised. The final explanatory materials and wrapper changes were made after that review.

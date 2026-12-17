@@ -28,7 +28,7 @@ python -I -B replay_returns.py --volume all
 
 The first example finishes in 13 requests. Agreement uses the held-out date by default. Exact volume means at 25 images round to 84.33%, 84.28% and 84.10% for these seeds. Average the unrounded means to obtain 84.24%. The [training guide](../focus/analysis/Methods.md) covers the earlier model fits, raw feature checks and a separate end-to-end rerun. Use the three-seed tables in [Robustness 325](../studies/Robustness%20325/stop.csv) for 20 and 25. Other image caps can have different seed coverage.
 
-The return replay uses the saved PPO actions and multiscale features. It reconstructs the intervention and checks every changed path plus the equal-cost control against the archive. The default checks one volume. The all-volume command checks 40 volumes, three seeds, two caps and three reserve sizes. Use `--workers 1` on a small computer. No PPO checkpoint, live microscope, language model, cloud account or GPU is required for these checks.
+The return replay uses the saved PPO actions and multiscale features. It reconstructs the intervention and checks every changed path plus the equal-cost control against the archive. The default checks one volume. The all-volume command checks 40 volumes, three seeds, two caps and three reserve sizes. Use `--workers 1` on a small computer. No PPO checkpoint, live microscope, cloud account or GPU is required for these checks.
 
 ## Earlier full-grid comparison
 

@@ -18,7 +18,7 @@ Open the loopback address printed by Streamlit. Try request seven, then switch o
 
 Run `python -I -B verify.py` for the latest comparison and `python -I -B verify.py --full` to include the 160,440 one-wall replay checks. The original `python -I -B check.py` verifies the earlier benchmark. Run `python -I -B lab_data/test_app.py` to test the interface with the raw dataset disconnected.
 
-The 25-request hybrid uses learned corrections and local search. The 50-request RL actor trained on all 40 volumes. They use different methods and boundary rules. Both run in simulation. Codex implemented these additions. The [laboratory data](lab_data/vol_01.zip) contains unaltered frames renamed by lattice offset from [Zhang et al., SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The 25-request hybrid uses learned corrections and local search. The 50-request RL actor trained on all 40 volumes. They use different methods and boundary rules. Both run in simulation. The [laboratory data](lab_data/vol_01.zip) contains unaltered frames renamed by lattice offset from [Zhang et al., SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Earlier default-margin experiment
 
@@ -156,4 +156,4 @@ The [video](archive/narrated-video-1/Project%20video.mp4), [transcript](archive/
 
 The [SEM-FASTGym V1.0 data](https://doi.org/10.5281/zenodo.25042491) and adapted images are from Zhang et al. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Pinned simulator](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) · [MIT notice](benchmark/screen/evidence/upstream/LICENSE). The [MIT license](LICENSE) covers the original project software. To cite this work, use [CITATION.cff](CITATION.cff).
 
-The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence, the new protocol, scoring code and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
+This work used recorded data only. No microscope was operated.

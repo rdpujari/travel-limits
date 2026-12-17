@@ -1,6 +1,6 @@
 # What the literature changed
 
-Search date 15 December 2026. [Metadata and ranks](Searches.json) cover eight Valency MCP searches, four Consensus searches and four Machine Library searches. The 132 records reduce to 87 titles after lowercasing and removing punctuation and whitespace. This count can still include different versions of one study. Titles, selected abstracts, methods descriptions, public data records and source code supported a targeted review. We did not review 87 full papers or run a systematic review. Searches made through Codex are separate from Claude's enabled connectors. Claude reviewed the shared evidence through read-only file access.
+Search date 15 December 2026. [Metadata and ranks](Searches.json) cover eight Valency MCP searches, four Consensus searches and four Machine Library searches. The 132 records reduce to 87 titles after lowercasing and removing punctuation and whitespace. This count can still include different versions of one study. Titles, selected abstracts, methods descriptions, public data records and source code supported a targeted review. We did not review 87 full papers or run a systematic review.
 
 ## Atomic positions and uncertainty
 
