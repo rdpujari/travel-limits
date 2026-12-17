@@ -1,6 +1,6 @@
 # Can learned focus corrections transfer to a new session?
 
-[Step through the micrographs](Replay.html) · [Two-page report](../pitch/Scientific%20summary.pdf) · [Narrated film](../pitch/Project%20video.mp4) · [Frozen protocol](Protocol.md) · [Results by volume](reports/volumes.csv)
+[Step through the micrographs](Replay.html) · [Two-page report](../archive/narrated-video-2/Scientific%20summary.pdf) · [Narrated film](../archive/narrated-video-2/Project%20video.mp4) · [Frozen protocol](Protocol.md) · [Results by volume](reports/volumes.csv)
 
 **Recommendation.** Compare controllers on a different acquisition date before deciding which one to use. On these data the strongest matched classical controller was more consistent under date transfer. We have no evidence for a blanket change to learned control.
 

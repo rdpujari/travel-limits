@@ -4,7 +4,7 @@
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3 · Challenge 3.25 · Solo entry
 
-[Open the offline full-grid replay](native/Replay.html) · [Watch the 87-second film](pitch/Project%20video.mp4) · [Two-page report](pitch/Scientific%20summary.pdf) · [Code and all results](native/README.md)
+[Open the offline full-grid replay](native/Replay.html) · [Watch the 87-second film](archive/narrated-video-2/Project%20video.mp4) · [Two-page report](archive/narrated-video-2/Scientific%20summary.pdf) · [Code and all results](native/README.md)
 
 **A learned controller reached the expert setting on 72.17% of starts at a 25-request cap, compared with 59.51% for the strongest matched classical search. When we retrained with a whole acquisition date held out, the learned result fell to 58.38%.** The classical method used 23.34 requests on average, the main learned policy 24.32. These are averages over 40 recorded SEM volumes. Date grouping provides a proxy for material differences. A material class can recur across dates and specimen identities are unavailable.
 
@@ -89,7 +89,7 @@ Each exact stop has to match the expert focus and both stigmator coordinates. Th
 
 ## Interpretation and literature
 
-These are simulations using measured SEM images and, where identified, synthetic exterior frames. No verified mapping connects regions to individual specimens. Dates may share material and the training folds overlap. The seven paired date effects are descriptive. No new-specimen, time-saving, hardware-safety or deployment claim follows. [Earlier studies, pilot and historical media](Earlier-studies.md) remain available for provenance. The current pitch covers the full-grid study. The earlier film and report are in historical-pitch/.
+These are simulations using measured SEM images and, where identified, synthetic exterior frames. No verified mapping connects regions to individual specimens. Dates may share material and the training folds overlap. The seven paired date effects are descriptive. No new-specimen, time-saving, hardware-safety or deployment claim follows. [Earlier studies, pilot and historical media](Earlier-studies.md) remain available for provenance. The full-grid film and report are in archive/narrated-video-2/. The earlier film and report are in archive/narrated-video-1/.
 
 [Valency MCP searches](docs/Valency.md) helped separate score quality from search performance. In the archived audit, the four-scale score placed the expert setting first on 40/40 grids versus 34/40 for the original gradient score. Those grids also informed score choice. Paired probes and hybrid search have prior art.
 
