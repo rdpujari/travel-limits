@@ -107,4 +107,4 @@ The current work is in the first four rows. The rest is the record of how the pr
 
 Kevin Zhang shared the PPO checkpoints and suggested testing small sequential moves, acquisition cost, interpretability and transfer across sessions. [SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491) by Zhang et al. supplies the recorded images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Software revision and licensing](focus/analysis/Provenance.md) · [Valency literature decisions](focus/analysis/Literature.md) · [Citation](CITATION.cff) · [MIT license for original code](LICENSE)
 
-I started private preparation and exploratory tests on released material before the formal kickoff. [Timeline and disclosures](focus/analysis/Provenance.md). Codex assisted with design, code, experiments, verification and writing. Claude Fable 5.2 reviewed selected evidence and proposed alternatives. ElevenLabs supplied the narration in earlier videos. No language model made microscope movement decisions. I have not tested this controller on live hardware.
+I have not tested this controller on live hardware.
