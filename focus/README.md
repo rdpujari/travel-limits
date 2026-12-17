@@ -1,5 +1,7 @@
 # Travel Limits
 
+> This folder holds the first submission package for Agreement. The current report is [docs/Travel-Limits-3.25.pdf](../docs/Travel-Limits-3.25.pdf). The video and two-page summary here predate it. The video says PPO reaches more correct stops by image 20. That comparison counted Agreement's correct stops at request 20 of a run allowed 25 requests. With a 20-request cap from the start, Agreement stops at the target in 74.72% of runs and PPO in 48.49%. [Why the two numbers differ](../studies/README.md#reaching-the-setting-and-stopping-there)
+
 **When should a scanning electron microscope trust a neural correction?**
 
 [Replay a success and a failure](Replay.html) · [Explore 40 volumes](Results.html) · [Check the signal on a second dataset](Direction.html) · [Read the two-page report](Scientific%20summary.pdf) · [Watch the 98-second video](Project%20video.mp4)
