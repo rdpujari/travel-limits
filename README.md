@@ -15,7 +15,7 @@ I gave PPO a way back. With four requests left, it returns to the sharpest setti
 | If you want to | Open |
 |---|---|
 | Read the method and results in two pages | [PDF](docs/Travel-Limits-3.25.pdf) · [LaTeX and figures](docs/report/) |
-| Follow the example in volume 35 | [Video and transcript](https://rdpujari.github.io/travel-limits/watch/) · [English captions](watch/Focus-Lab.srt) |
+| Follow the example in volume 35 | [YouTube](https://www.youtube.com/watch?v=fuKp5lE-s5I) · [Player and transcript](https://rdpujari.github.io/travel-limits/watch/) · [English captions](watch/Focus-Lab.srt) |
 | Watch a controller succeed and fail, no install | [Open Focus Lab](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) (about 89 MB, give it a few seconds to load) |
 | Check the headline numbers in seconds | `python -I -B verify_release.py` (standard library only) |
 | See how literature search through Valency MCP changed decisions | [docs/Valency.md](docs/Valency.md) and [focus/analysis/Literature.md](focus/analysis/Literature.md) |
