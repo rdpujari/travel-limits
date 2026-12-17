@@ -2,13 +2,15 @@
 
 **Rohitdutt Pujari** · FAU Erlangen · ML for Microscopy Hackathon 3 · [Challenge 3.25](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/3.%20Active%20Experiment/3.25_Fast%20and%20Robust%20Autofocus%E2%80%93Autostigmation%20Adjustment%20on%20SEM/3.25_README.md) · Research frozen 17 December 2026
 
-[Download Focus Lab](https://github.com/rdpujari/travel-limits/raw/main/app/Focus-Lab.html) · [Verify the results](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Evidence and limitations](studies/README.md)
+[Read the two-page report](docs/Travel-Limits-3.25.pdf) · [Download Focus Lab](https://github.com/rdpujari/travel-limits/raw/main/app/Focus-Lab.html) · [Verify the results](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Evidence and limitations](studies/README.md)
 
-An SEM controller can find the expert setting and then move away. With a 20-image budget, my controller and the supplied PPO agent each visited that setting in about 75% of runs. **They stopped there in 74.72% and 48.49% of runs, respectively.** I wanted to know how much a better finish could recover.
+An SEM controller can find the expert setting and then move away. With a 20-image budget, my controller and the supplied PPO agent each visited that setting in about 75% of runs. **They stopped there in 74.72% and 48.49% of runs, respectively.** PPO finished away from the target after reaching it in 18.60% of all runs. In another 8.13%, the agent ended at the target without issuing a stop command.
 
 ![Visit and exact stop rates at 20 and 25 images. The orange segment shows how often a controller visited the expert setting but failed to finish there.](app/stops.svg)
 
 I tested every one of the 25,346 starting settings in 40 recorded SEM-FASTGym volumes. Each move changes focus or one stigmator by one or two grid steps. The controller gets a new image after each move. Only the evaluator sees the expert coordinates. These are offline replays of recorded grids with a simulated margin.
+
+Reserving the last four requests for a return to the sharpest setting seen so far raised PPO’s exact stop rate to **62.95%**. The rule still helped when I credited unmodified PPO for finishing at the target without a stop command (56.62%). The return changes the last moves as well as the stopping decision. [Evaluation by volume](studies/Robustness%20325/stop_volumes.csv) · [Return controls](studies/Robustness%20325/equal_summary.csv)
 
 ## Try it in Focus Lab
 
@@ -82,7 +84,7 @@ The return replay uses saved PPO actions and measured scores. The private checkp
 | [Full-grid study](Full-grid-study.md) | Earlier controller and PPO checkpoint evaluation |
 | [Earlier studies](Earlier-studies.md) | Boundary leakage, starting geometry and diagnostic controls |
 
-The Streamlit app, reports and narrated videos in earlier folders describe earlier experiments. Use the tables above for the frozen results.
+The [scientific report](docs/Travel-Limits-3.25.pdf) covers the frozen controller and its comparison with PPO. The Streamlit app, PDFs and videos in earlier experiment folders document earlier versions.
 
 ## Sources and acknowledgments
 
