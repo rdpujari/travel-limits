@@ -46,3 +46,8 @@ In Python call `diagnose(grids(boxes), budget=25, maximum=0.02)`. Bounds, starts
 For translated windows of half-width m, the number of observable starting offsets is (2m+1)³. Each observation admits one correct guess among the equally weighted cases. Dividing by the 8(2m)³ starts gives the exact closed form implemented by `translated_ceiling(m)`. This formula applies to the specific translation and intersection rules in the archived study.
 
 PASS means the blind final-stop probability is no higher than your supplied threshold. Also inspect the visit probability, centered mass and conditional candidate counts before using the benchmark. A low final-stop value can coexist with a short candidate list. A pass cannot exclude other forms of leakage.
+
+
+## Which facts can a blind controller see?
+
+Custom JSON grids now condition on the physical step tuple as well as relative bounds. To model hidden step sizes explicitly, call grids(specs, reveal_step=False). With 64 equally probable boxes of width four and a unique step tuple for each target, the static stop ceiling changes from 1/64 to 1. Presets and four-column Python case tuples carry no step metadata. A pass refers only to the listed observations and one-request reachability. It says nothing about sequential feedback, pixels or an unknown start distribution. On a width-four lattice, 56 of 64 positions are on a face. Even a sign cue can help exploit that geometry.

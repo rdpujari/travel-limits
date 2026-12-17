@@ -1,31 +1,24 @@
 # Travel Limits · spoken transcript
 
-Rohitdutt Pujari · FAU Erlangen · Challenge 3.25. AI narration by ElevenLabs George, Eleven v4. Speech only.
+Rohitdutt Pujari · FAU Erlangen · 3.25. AI voice by ElevenLabs, George, Eleven v4. No music. Images by Zhang et al., SEM-FASTGym V1.0, CC BY 4.0.
 
-## 00:00 · Travel Limits
+**00:00**  
+Here are two ways to get a sharp image on a scanning electron microscope. One searches for a peak. The other learns which way to turn three controls. Which one would you trust tomorrow?
 
-Imagine focusing a scanning electron microscope with just twenty-five images. Can a pair of learned corrections get you closer to the expert setting?
+**00:12**  
+I tested both on forty recorded regions in S E M Fast Gym. Each trial starts at one of the recorded settings. The controller sees only the images it requests, and its own moves.
 
-## 00:09 · Same starts
+**00:24**  
+Look at what happens when I move the focus, then each stigmator, a step in either direction. A small neural network reads the changes in texture and predicts a correction. It can change several controls before taking another image.
 
-Travel Limits tests this in a simulator. We start from every recorded position in forty volumes. Each test date stays out of training. We charge for the first image, every probe, and the trip back.
+**00:39**  
+With twenty-five requests, the learned controller stopped exactly at the expert setting seventy-two percent of the time. The strongest matched classical method reached sixty percent. The learned method used about one more request.
 
-## 00:23 · Two probes per correction
+**00:54**  
+Now look at the edges. The simulator makes images outside the recorded grid. If every run that needs one counts as a failure, the lead shrinks to less than one percentage point.
 
-The controller takes two images on opposite sides of focus. A forest predicts how to adjust focus and both astigmatism controls. Then it runs the same search as its competitor.
+**01:05**  
+Then I held out a whole recording date at a time. The learned controller fell to fifty-eight percent. Classical search stayed near sixty. The ranking reversed.
 
-## 00:36 · Primary test
-
-At twenty-five images, search alone succeeds about sixty-five percent of the time. Adding corrections lifts that to sixty-nine percent, averaging across volumes. The gain falls short of five points.
-
-## 00:49 · Date sensitivity
-
-Look at the dates. Four improve. Three get worse. The hybrid also leaves the allowed area almost twice as often. I wouldn't switch it on by default.
-
-## 01:00 · Diagnostic
-
-Then we tried ignoring the pixels. The simulator tells the controller when it crosses a grid edge. With the expert setting at the centre, counting steps from the edges solves all but two starts.
-
-## 01:13 · Travel Limits
-
-That's a property of the simulation. For a fair test of autofocus, hide the boundary signal and vary the target position. You can inspect every budget and replay a failure in the repository.
+**01:16**  
+My recommendation is to test on a new session before relying on learned corrections. The replay lets you inspect a success and a miss, one image at a time.

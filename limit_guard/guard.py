@@ -78,7 +78,7 @@ class Result:
         return len(self.path)
 
 
-def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_only=False):
+def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_only=False,archived=False):
     """Bounded coordinate search using offsets relative to start.
 
     acquire(q) returns the measured payload at relative q. score(payload) is a scalar
@@ -86,6 +86,7 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
     For unguarded *offline* comparisons, limits=None and an acquisition outside the
     recorded domain must raise IndexError. No target label is accepted.
     """
+    # archived=True reproduces the historical probe and landing charges.
     cap=index(cap)
     steps=tuple(index(s) for s in steps)
     if cap<1 or not steps or min(steps)<=0:
@@ -135,12 +136,18 @@ def run_search(acquire,score,limits,*,correction=None,steps=(1,),cap=25,probe_on
                 if len(path)+3>cap:
                     return stop('guard')
                 a,b=pay(lo,'probe −'),pay(hi,'probe +')
-                move=ZERO if probe_only else xyz(correction(a,b))
+                raw=ZERO if probe_only else correction(a,b)
+                try:
+                    move=xyz(raw)
+                except (TypeError,ValueError,OverflowError):
+                    return Result(path[-1],'invalid_correction',tuple(path),tuple(ops),travel)
                 dest=plus(cur,move)
                 landing=dest if limits is None else limits.resolve(dest,outside='clip')
-                pay(landing,'land' if landing==dest else 'clipped landing')
+                blocked=landing==cur
+                if archived or landing!=path[-1]:
+                    pay(landing,'land' if landing==dest else 'clipped landing')
                 cur=landing
-                if move==ZERO and not probe_only:
+                if (move==ZERO or (blocked and not archived)) and not probe_only:
                     break
         for inc in steps:
             changed=True

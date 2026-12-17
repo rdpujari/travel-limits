@@ -336,7 +336,7 @@ def calculate(design,width,budget,threshold):
 
 def audit_page():
     st.subheader("How much does the geometry reveal?")
-    st.caption("Static bounds only. Each legal destination must be reachable in one request. This calculation excludes pixels, sequential boundary feedback and previous episodes.")
+    st.caption("Static bounds only for preset grids. Custom grids also reveal step sizes. Each legal destination must be reachable in one request. This calculation excludes pixels, sequential boundary feedback and previous episodes.")
     left,right=st.columns([1,1.5],gap="large")
     with left:
         labels={"balanced":"Balanced target and start","wall":"One shortened wall","translated":"Translated window",
@@ -371,7 +371,7 @@ def audit_page():
             a.metric("Blind exact stop",f"{answer['blind_stop']:.3%}")
             b.metric("Blind visit",f"{answer['blind_visit']:.2%}")
             for label,key in [("Final stop","blind_stop"),("Any visit","blind_visit"),
-                              ("Target fixed by visible bounds","unique_target_mass"),("Centered target","centered_mass")]:
+                              ("Target fixed by visible inputs","unique_target_mass"),("Centered target","centered_mass")]:
                 st.progress(min(1.,answer[key]),text=f"{label} · {answer[key]:.2%}")
             st.caption(f"{answer['cases']:,} cases across {answer['observations']:,} distinct visible boxes. The first frame costs one request.")
     st.markdown("**A visit is not a decision.** A blind path can pass through the expert setting without knowing which image was best. These bounds assume free choice of any legal destination per request.")

@@ -45,7 +45,7 @@ def replay(scores,commands,start,lower,upper,guard,hybrid,steps,cap=25,probe_onl
         if (abs(vec)>3).any(): raise ValueError('Command unavailable')
         return tuple(map(int,vec))
     return run_search(obs,lambda payload:payload[1],limits if guard else None,
-                      correction=correction if hybrid else None,steps=steps,cap=cap,probe_only=probe_only)
+                      correction=correction if hybrid else None,steps=steps,cap=cap,probe_only=probe_only,archived=True)
 
 
 def compare():

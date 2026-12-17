@@ -33,3 +33,8 @@ The second command checks the archived one-wall comparisons including charged, f
 An interior equivalence test applies when all requests are legal. Starting in the interior does not guarantee that the rest of the trajectory stays there. The regression checks cover fixed analytic cases. The guard can change the trajectory and can lower accuracy. In the archived known-limit comparison, 33.53 vs 51.66 grid steps compares the guarded hybrid to tuned search. Mean charged requests were 18.26 vs 18.19 at the same cap. Travel combines different physical axes. This does not measure stage time, dose or wear. See [the recorded study](../diagnostics/Window%20325/README.md).
 
 The new RL bridge adapts the step interface, with a different rule for an entirely blocked move. Its outcomes must be evaluated separately.
+
+
+## Historical replay and current behavior
+
+The default search stops the correction phase after full clipping, skips an immediately repeated landing and returns invalid_correction with the charged path when the correction vector is malformed. Callback exceptions still propagate. The replay checker explicitly selects archived=True to preserve the original landing and probe charges. The published recovery and travel numbers describe the archived version only. The probe-only control always pays for both rounds when possible, while the hybrid may stop early. They share a cap, not an actual cost. No new performance claim follows from the wrapper changes.

@@ -42,7 +42,7 @@ The design also exposed a shortcut. A controller that knows how we moved the wal
 
 [Study and data](diagnostics/Window%20325/README.md) · [Download the interactive replay](diagnostics/Window%20325/Replay.html) · [Date comparisons](diagnostics/Window%20325/results/contrasts.csv) · [Design review](diagnostics/Window%20325/Review.md)
 
-[Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](pitch/Project%20video.mp4) · [Report](pitch/Scientific%20summary.pdf) · [Transcript](pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
+[Compare budgets offline](margin-study/Compare.html) · [Study and calculation](margin-study/README.md) · [Frozen plan](margin-study/Protocol.md) · [Results](margin-study/results/totals.csv) · [Video](historical-pitch/Project%20video.mp4) · [Report](historical-pitch/Scientific%20summary.pdf) · [Transcript](historical-pitch/Transcript.md) · [Simulator](https://github.com/zzy-kevin/SEM-FASTGym)
 
 ![Exact-stop rates by image budget and gains and losses at 25 images for each date.](margin-study/budget.svg)
 
@@ -143,14 +143,14 @@ There is a shortcut under this rule. Each grid is centred on the expert setting.
 | `control-study/` | The 40-volume controller study: protocol, code, per-start results, replay and notebook |
 | `all-starts/` | The exploratory study of all 25,346 starts under hard limits, with nine policies |
 | `benchmark/` | The earlier blocked-move pilot on eight fields, with its evidence and older copies of the video and report |
-| `pitch/` | Video, transcript, subtitles and two-page report |
+| `historical-pitch/` | Video, transcript, subtitles and two-page report |
 | `docs/` | Figure source and reproduction notes |
 | `check.py` | Verifies the pilot's evidence manifest (about ten seconds) |
 | `Paired_starts.ipynb` | Notebook that rebuilds the pilot's 512 paired starts from the trajectory logs |
 
 ## Earlier pilot and presentation
 
-The [video](pitch/Project%20video.mp4), [transcript](pitch/Transcript.md), [subtitles](pitch/Narration.srt) and [report](pitch/Scientific%20summary.pdf) cover the new default-margin experiment. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
+The [video](historical-pitch/Project%20video.mp4), [transcript](historical-pitch/Transcript.md), [subtitles](historical-pitch/Narration.srt) and [report](historical-pitch/Scientific%20summary.pdf) cover the new default-margin experiment. The blocked-move pilot used a pretrained actor that had seen all eight fields. Its [replay](benchmark/Compare.html) and `python -I -B check.py` cover that pilot. The 40-volume study trained a separate model on each permitted split.
 
 ## Data and contributions
 

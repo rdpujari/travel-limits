@@ -1,6 +1,34 @@
-# Travel Limits · When SEM autofocus rankings change
+# Travel Limits · Can SEM focus corrections transfer across sessions?
 
 Rohitdutt Pujari · FAU Erlangen · Microscopy Hackathon 3 · Challenge 3.25 · Solo entry
+
+[Open the offline full-grid replay](native/Replay.html) · [Watch the 87-second film](pitch/Project%20video.mp4) · [Two-page report](pitch/Scientific%20summary.pdf) · [Code and all results](native/README.md)
+
+**A learned controller reached the expert setting on 72.17% of starts at a 25-request cap, compared with 59.51% for the strongest matched classical search. When we retrained with a whole acquisition date held out, the learned result fell to 58.38%.** The classical method used 23.34 requests on average, the main learned policy 24.32. These are averages over 40 recorded SEM volumes. Date grouping provides a proxy for material differences. A material class can recur across dates and specimen identities are unavailable.
+
+Each small probe changes focus or one stigmator, then acquires a micrograph. A neural network uses six signed responses to propose a correction. The joint controller can change several controls between images. Its single-axis counterpart reached 38.23%. All recorded starting settings were evaluated. Counting any reliance on an exterior simulated image as failure reduced the main advantage to 0.82 percentage points. The robustness limit matters when deciding whether to transfer a controller.
+
+![Exact stops, sensitivity to the synthetic margin and paired effects by date.](native/Transfer.png)
+
+[Vector figure](native/Transfer.svg) · [Generate the figure](native/figure.py) · [Local protocol and scoring](native/Protocol.md) · [Per-volume results](native/reports/volumes.csv)
+
+**Decision after the blind audit.** Keep the classical controller as the reference for a new session. The archived pass flag uses a weaker comparator for several checks. It is not evidence of general superiority. On interior starts at 25, simple scalar searches scored 80.34% and 80.77%, compared with 76.77% for the learned controller. Read the [audit and sensitivity checks](native/Audit.md).
+
+To run an actual closed-loop simulation on the original data, install the [native dependencies](native/README.md), set SEM_DATA and run the following command. The optional argument --start 2 -2 2 selects the first example instead of sampling a random starting setting.
+
+    python -I -B native/tune.py --volume vol_01 --policy learned --cap 25
+
+Quick verification from the repository root with Python 3.12 and no added dependencies
+
+    python -I -B native/verify_native.py
+
+This recounts 1,064,532 trajectories and checks the endpoints and costs of 177,422 of them. To rerun from images, follow the [full-grid instructions](native/README.md). Only the controller and image simulator are in the loop. The app below covers our earlier diagnostics.
+
+## The PPO comparison
+
+After the first release, we received Kevin Zhang’s 15 fold-specific PPO checkpoints and evaluated every starting setting across three seeds. **PPO scored 66.12% at 25 steps and 80.52% at 50. It beat our one-axis controller at both budgets.** Our joint controller has different movement permissions. The author’s weights are excluded from this package. See [the full evaluation and its limits](native/PPO/README.md).
+
+## Earlier boundary experiments
 
 **Moving one recorded boundary reversed the ranking of two autofocus controllers.** With the same starting images, the learned hybrid went from 76.37% to 47.94% exact stops. A tuned classical search went from 73.80% to 67.75%. An SEM benchmark can reward how a controller handles the sampled area as much as how it reads an image.
 
@@ -59,7 +87,7 @@ Each exact stop has to match the expert focus and both stigmator coordinates. Th
 
 ## Interpretation and literature
 
-These are simulations using measured SEM images and, where identified, synthetic exterior frames. No verified mapping connects regions to individual specimens. Dates may share material and the training folds overlap. The seven paired date effects are descriptive. No new-specimen, time-saving, hardware-safety or deployment claim follows. [Earlier studies, pilot and historical media](Earlier-studies.md) remain available for provenance. The files under pitch/ are earlier materials.
+These are simulations using measured SEM images and, where identified, synthetic exterior frames. No verified mapping connects regions to individual specimens. Dates may share material and the training folds overlap. The seven paired date effects are descriptive. No new-specimen, time-saving, hardware-safety or deployment claim follows. [Earlier studies, pilot and historical media](Earlier-studies.md) remain available for provenance. The current pitch covers the full-grid study. The earlier film and report are in historical-pitch/.
 
 [Valency MCP searches](docs/Valency.md) helped separate score quality from search performance. In the archived audit, the four-scale score placed the expert setting first on 40/40 grids versus 34/40 for the original gradient score. Those grids also informed score choice. Paired probes and hybrid search have prior art.
 
@@ -78,6 +106,8 @@ Times are CET. The [published agenda](https://kaliningroup.github.io/mic_hackath
 | Dec 16, 15:02 | `b42362f` | Invalid measurements, guard regressions, original bridge code preserved and viewer caveats. |
 | Dec 16, 15:06 | `9b6d618`, [locked files](diagonal/results/lock.json), [execution start](diagonal/results/START.json) | Committed the joint-probe rules and code before new evaluation. The same grids and failure modes had already been examined. |
 | Dec 16, 15:10 | `07a99a9`, [repeat receipt](diagonal/repeat/done.json) | Original and repeated outcomes, CLI correction and independent path checks. The fifth arm remained closed. |
+| Dec 16, 16:07 CET | [Full-grid protocol hash](native/protocol.lock.json) and [decision record](native/reports/decision.json) | The recorded-stencil comparison used all native starts, five volume folds and seven date refits. |
+| Dec 16, 16:39 CET | [Supplementary evaluation](native/PPO/lock.json) | Replayed 15 author-supplied policies after the controller comparison. No changes to the earlier scores. |
 
 ## Attribution and assistance
 
@@ -85,4 +115,7 @@ Times are CET. The [published agenda](https://kaliningroup.github.io/mic_hackath
 
 The eight-field pilot preceded the scheduled coding launch on 15 December 2026. The paired analysis, notebook and controller study followed the launch. Codex wrote substantial code, ran experiments and prepared materials. Claude Fable 5.2 reviewed selected evidence, the new protocol, scoring code and documentation, wrote the script that prints the date-level statistics and drafted parts of this README. ElevenLabs George narrated the video with Eleven v4. No language model operated a microscope.
 
-The AI narration above refers to the historical pitch. For the later experiments, Codex implemented the diagonal comparison, tests, documentation and figure. Claude Fable 5.2 independently proposed a diagonal investigation, challenged assumptions and proposed the conditional interaction model. The recorded numerical comparisons determine the decision.
+For the earlier boundary experiments, Codex implemented the diagonal comparison, tests, documentation and figure. Claude Fable 5.2 independently proposed a diagonal investigation, challenged assumptions and proposed the conditional interaction model. The recorded numerical comparisons determine the decision.
+
+
+For the full-grid study, Codex implemented the estimator, tests, evaluation, plots and replay. Claude Fable 5.2 proposed an independent optical explanation and challenged synthetic training probes and the stopping rule. We changed both before scoring. The results remain a reanalysis of overlapping volumes. George from ElevenLabs provided the AI narration. The source images are attributed to Zhang et al., SEM-FASTGym V1.0, CC BY 4.0.

@@ -6,11 +6,13 @@ from itertools import product
 from pathlib import Path
 import json
 if __package__:
-    from .geometry import audit, placements, point
+    from .geometry import placements, point
+    from .visible import audit
 else:
     import sys
     sys.path.insert(0,str(Path(__file__).resolve().parent))
-    from geometry import audit, placements, point
+    from geometry import placements, point
+    from visible import audit
 
 
 def triple(seq):
@@ -20,12 +22,12 @@ def triple(seq):
     return a
 
 
-def grids(specs):
+def grids(specs, *, reveal_step=True):
     """Expand a list of world-coordinate boxes to weighted relative observations.
 
     Each box has lower, upper, step and target triples, optional positive mass
     and optional starts as [[position, mass], ...]. Start weights are normalized
-    within the box. Grid indices and bounds are inclusive.
+    within the box. Grid indices and bounds are inclusive. Include visible step sizes by default.
     """
     for b in specs:
         origin=triple(b['lower'])
@@ -55,7 +57,8 @@ def grids(specs):
         for r,w in cases:
             if any(x<0 or x>y for x,y in zip(r,top)):
                 raise ValueError('Start outside the grid')
-            yield tuple(-v for v in r),tuple(m-v for m,v in zip(top,r)),tuple(t-v for t,v in zip(target,r)),mass*w/total
+            row=(tuple(-v for v in r),tuple(m-v for m,v in zip(top,r)),tuple(t-v for t,v in zip(target,r)),mass*w/total)
+            yield (*row,step) if reveal_step else row
 
 
 def translated_ceiling(m):
@@ -72,13 +75,13 @@ def diagnose(cases,budget=25,maximum=0.02):
     centered=Fraction()
     def stream():
         nonlocal centered
-        for lower,upper,target,w in cases:
+        for lower,upper,target,w,*visible in cases:
             lo,hi,y=map(point,(lower,upper,target))
             w=Fraction(str(w))
             blind[y]+=w
             if all(a+b==2*t for a,b,t in zip(lo,hi,y)):
                 centered+=w
-            yield lo,hi,y,w
+            yield (lo,hi,y,w,*visible)
     a=audit(stream(),budget)
     base=float((blind[(0,0,0)] if budget==1 else max(blind.values()))/sum(blind.values()))
     a.update(threshold=maximum,verdict='PASS' if a['blind_stop']<=maximum else 'FAIL',
@@ -86,13 +89,13 @@ def diagnose(cases,budget=25,maximum=0.02):
              unique_target_mass=a['support_mass'].get(1,0.0),
              best_constant_guess=base,
              information_gain=max(0.0,a['blind_stop']-base) if budget>1 else None,
-             scope='Static relative bounds only. Every legal destination costs one request. No pixel or sequential feedback. Initial frame charged.')
+             scope='Static relative bounds and any supplied visible step sizes. Every legal destination costs one request. No pixel or sequential feedback. Initial frame charged.')
     return a
 
 
 def svg(result):
     fields=[('Blind final stop','blind_stop'),('Blind visit','blind_visit'),
-            ('Centered target','centered_mass'),('Unique target given bounds','unique_target_mass')]
+            ('Centered target','centered_mass'),('Unique target given inputs','unique_target_mass')]
     lines=['<svg xmlns="http://www.w3.org/2000/svg" width="724" height="242" viewBox="0 0 724 242" role="img">',
            '<title>Image-blind probabilities with static bounds</title><rect width="724" height="242" fill="white"/>',
            '<g fill="#132f40" font-family="sans-serif" font-size="15">',
@@ -103,7 +106,7 @@ def svg(result):
                       f'<rect x="236" y="{y}" width="372" height="22" fill="#e0e9ef"/>',
                       f'<rect x="236" y="{y}" width="{372*result[key]:.4f}" height="22" fill="#00796b"/>',
                       f'<text x="628" y="{y+16}">{result[key]:.2%}</text>'])
-    lines.append('<text x="16" y="230">A visit alone does not identify the correct stopping point.</text></g></svg>')
+    lines.append('<text x="16" y="230">Static observations only. A visit does not establish a correct stop.</text></g></svg>')
     return '\n'.join(lines)
 
 

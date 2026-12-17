@@ -85,3 +85,21 @@ class LimitTests(unittest.TestCase):
                          self.box,cap=50)
             self.assertEqual((r.position,r.reason),(target,'fixed'))
             self.assertTrue(all(self.box.contains(p) for p in r.path))
+
+    def test_invalid_prediction_retains_paid_trace(self):
+        for value in (float('nan'),0.5,True,None):
+            result=run_search(lambda p:p,lambda p:0,self.box,correction=lambda a,b:(value,0,0))
+            self.assertEqual(result.reason,'invalid_correction')
+            self.assertEqual(result.requests,3)
+            self.assertEqual(result.position,(1,0,0))
+
+    def test_skip_redundant_pair_and_landing(self):
+        box=Bounds((-1,-3,-3),(1,0,3))
+        opts=dict(acquire=lambda p:p,score=lambda p:-sum(map(abs,p)),limits=box)
+        a=run_search(**opts,correction=lambda a,b:(0,2,0))
+        b=run_search(**opts,correction=lambda a,b:(0,2,0),archived=True)
+        self.assertEqual(a.operations.count('probe +'),1)
+        self.assertEqual(b.operations.count('probe +'),2)
+        c=run_search(**opts,correction=lambda a,b:(1,0,0))
+        self.assertNotEqual(c.path[2],c.path[3])
+        self.assertNotIn('land',c.operations)

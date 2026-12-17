@@ -34,3 +34,14 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(diagnose(grids(cases),budget=1)['blind_stop'],.375)
         self.assertEqual(diagnose(grids(cases),budget=2)['blind_stop'],.75)
         self.assertEqual(diagnose(placements('balanced',4))['verdict'],'PASS')
+
+    def test_visible_step_leak(self):
+        from itertools import product
+        specs=[dict(lower=[0]*3,upper=[3*s]*3,step=[s]*3,target=[s*j for j in p])
+               for s,p in enumerate(product(range(4),repeat=3),1)]
+        hidden=diagnose(grids(specs,reveal_step=False))
+        visible=diagnose(grids(specs))
+        self.assertAlmostEqual(hidden['blind_stop'],1/64)
+        self.assertEqual(visible['blind_stop'],1)
+        self.assertEqual(visible['verdict'],'FAIL')
+        self.assertAlmostEqual(diagnose(grids(specs),budget=1)['blind_stop'],1/64)
