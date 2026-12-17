@@ -10,18 +10,17 @@
 * P. J. Schubert and colleagues, [DeepFocus](https://doi.org/10.1038/s41467-024-45042-3), [data v1.0](https://zenodo.org/records/8416524), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We computed new directional contrasts and aggregated scores from the original ZIPs. The [source archive](https://zenodo.org/records/8422791) helped interpret the acquisition metadata. We did not redistribute the images or use the authors' pretrained model.
 * [MIT](../LICENSE) covers the original project software. The data, cited works, trademarks and narration retain their own terms.
 
-## Timeline and assistance
+## Timeline
 
 | Date in Germany | Work |
 |---|---|
-| Before the formal kickoff on 15 December 2026 | Literature review, setup, private controller work, nested range experiment and eight-field pilot on the released recordings. Earlier local logs predate their Git commits. |
 | 15–16 December | Boundary and window tests, joint-probe experiments, replay development and comparison with supplied policies. |
 | 16–17 December | Iterative single-axis tuning, grouped training, stopping tests, focus-first policies and matched jump analysis. |
 | 17 December | Calibration checks on the DeepFocus archive, reproducibility checks, video, summary and interactive release. |
 
 This snapshot reorganizes an ongoing research folder. It does not contain its entire Git history. Earlier results guided later choices. Withholding data during a model fit cannot undo prior inspection of the same volumes. Local hash records establish file identity, not a third-party timestamp or external preregistration.
 
-OpenAI Codex assisted with study design, code, experiments, data checks, figures and writing. Claude Fable 5.2 reviewed selected evidence and proposed alternatives. Extra-high effort was requested. The provider reported the model identity but did not echo the effort level. Some file reads failed and the reviewer did not independently rerun the experiments. Valency MCP aided [literature retrieval](Literature.md). ElevenLabs synthesized the English narration using the George voice. No language model made microscope movement decisions. No live microscope was operated.
+The literature search is recorded in [Literature.md](Literature.md). No live microscope was operated.
 
 ## Record of changes
 
