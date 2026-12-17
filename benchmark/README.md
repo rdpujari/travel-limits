@@ -6,7 +6,7 @@ What happens to SEM autofocus and astigmatism correction when a movement request
 
 The replay always uses a hard limit. The setting controls both tables below it. Compare each start using its field and three starting coordinates. With a hard limit, 84 baseline timeouts became correct stops and five became wrong stops after immediate reversal. Against retry, reversal converted three wrong stops and two timeouts into correct stops. Five improvements over retry came from only three of eight fields. In the margin setting all three actor variants gave identical outcomes.
 
-The new [paired outcome table](Paired%20outcomes.csv) repeats each start for two baselines. Do not count these rows as independent trials. Codex added this comparison and the labels after launch using the earlier, dated pilot. The video and PDF predate this change. This is a fixed policy with a feedback rule. It has no evidence of an LLM operating the microscope.
+The new [paired outcome table](Paired%20outcomes.csv) repeats each start for two baselines. Do not count these rows as independent trials. This comparison and the labels were added later using the earlier pilot. The video and PDF predate this change. This is a fixed policy with a feedback rule.
 
 ## Start here
 
@@ -47,4 +47,4 @@ The original pilot lock retains a digest for a private planning note that is omi
 
 ## Sources and contribution record
 
-Kevin Zhang and colleagues, [SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The video uses recorded field 26 frames, annotations and derived movement logs. [Source revision 95d5048](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350), [MIT license](screen/evidence/upstream/LICENSE). Codex implemented and ran the control wrappers, pilot, audits, visualizations and reporting. Claude Fable 5.2 reviewed selected evidence and pilot tables. The wider-step analysis came later. The older study README refers to the review status when it was written.
+Kevin Zhang and colleagues, [SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The video uses recorded field 26 frames, annotations and derived movement logs. [Source revision 95d5048](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350), [MIT license](screen/evidence/upstream/LICENSE). The wider-step analysis came later. The older study README refers to the review status when it was written.

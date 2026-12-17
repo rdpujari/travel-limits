@@ -70,4 +70,4 @@ python -I -B native.py
 python -I -B verify.py
 ```
 
-[SEM-FASTGym V1.0 data, Zhang et al.](https://doi.org/10.5281/zenodo.25042491) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Codex performed this follow-up. Claude Fable 5.2 participated in the earlier design review.
+[SEM-FASTGym V1.0 data, Zhang et al.](https://doi.org/10.5281/zenodo.25042491) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

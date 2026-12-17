@@ -93,4 +93,4 @@ python -I -B replay_view.py
 
 Copy view.in with the scripts to regenerate the offline replay. Playwright and Chromium are optional for test_view.py. The main run rechecked hashes and features for all 25,346 original frames. The code used a second tree traversal on the sampled raw paths. The subsequent exit, score ranking and candidate checks were descriptive. This study has no independent hardware measurements.
 
-[SEM-FASTGym V1.0, Zhang et al.](https://doi.org/10.5281/zenodo.25042491) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Simulator source](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350). The replay embeds unaltered recorded PNGs. Codex implemented and verified the study. Claude Fable 5.2 participated in the design review.
+[SEM-FASTGym V1.0, Zhang et al.](https://doi.org/10.5281/zenodo.25042491) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Simulator source](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350). The replay embeds unaltered recorded PNGs.

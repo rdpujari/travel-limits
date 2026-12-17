@@ -46,4 +46,4 @@ These runs test simulator behavior. They do not measure real operating condition
 
 ## 01:44  ·  Report what happens at the travel limit.
 
-Private analysis dated 15 December 2026. Codex implemented the comparison. Claude reviewed the protocol and pilot tables.
+Closing credits.

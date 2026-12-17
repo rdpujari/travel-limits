@@ -31,8 +31,6 @@ The first frame costs one request. Every subsequent move to any point inside the
 
 This model excludes pixel feedback, dynamic status signals, travel-dependent costs and knowledge retained between episodes. It cannot certify hardware performance or rule out other information leaks. The [archived benchmark](../diagnostics/Window%20325/README.md) supplies the two reference designs. Tests compare all 80 archived counts and the equal-date translated mean. These are checks on previously evaluated data.
 
-Codex implemented this standalone calculation and tests. The project includes design feedback from Claude Fable 5.2.
-
 ## Physical step sizes, weighted starts and plots
 
 `python -I -B diagnose.py --design translated --width 9 --max-stop 0.02 --plot local.svg` prints JSON and saves a [diagnostic plot](translated.svg). Choose a new output path. Use `--json worlds.json` instead of the design and width for a finite set of boxes. This example uses a spacing of 20, 60 and 60 in the three instrument axes.

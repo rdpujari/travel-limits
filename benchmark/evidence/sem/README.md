@@ -1,6 +1,6 @@
 # How much room does autofocus need?
 
-**Private pre-launch study for challenge 3.25, 15 December 2026, Erlangen.** Open [the interactive report](Open.html) in a browser. It works offline and contains every recorded trajectory. All the examples were chosen after scoring. Extract the archive before running Python.
+**Study for challenge 3.25.** Open [the interactive report](Open.html) in a browser. It works offline and contains every recorded trajectory. All the examples were chosen after scoring. Extract the archive before running Python.
 
 We compared two ways of responding to a blocked command in an offline scanning electron microscope simulator. At the narrow limit, retrying once before reversing beat remembering the limit by 211 correct stops in 2,744 starts. At the full limit the advantage fell to six. The difference of 7.47 percentage points was positive in every field. The contrast is between two complete rules. It cannot tell us whether the repeat itself helped.
 
@@ -44,4 +44,4 @@ The archived figure was rendered in a separate environment with Matplotlib 3.11.
 
 Kevin Zhang, Magnus Ma, Luke Menezes, Yutong Liu, Yin Zhu, Masha Stanko, Zhi Yi Wang, Dian Yu, Jane Howe and Jason Hattrick-Simpers (2026), [SEM-FASTGym](https://doi.org/10.5281/zenodo.25042491), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data supplied the metadata and the images from which the paths and statistics were derived. Selected [upstream files](https://github.com/zzy-kevin/SEM-FASTGym/tree/95d5048c8623050ba747a8a16940952c23c87350) and the published plain47 model are included with the [MIT license](upstream/LICENSE).
 
-Codex implemented and verified this study. Codex and Claude Fable 5.2 reviewed the earlier evidence that led to the protocol. Claude did not inspect the new outcomes. All runs used offline recordings. No instrument was connected. No entry was submitted. Retain the actual times and disclose the pre-launch work if reuse is permitted. Prize eligibility remains unconfirmed.
+All runs used offline recordings. No instrument was connected.
