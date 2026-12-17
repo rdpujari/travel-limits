@@ -2,7 +2,7 @@
 
 Travel Limits · Rohitdutt Pujari, FAU Erlangen (solo student entry) · ML for Microscopy Hackathon 3 · [Challenge 3.25](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/3.%20Active%20Experiment/3.25_Fast%20and%20Robust%20Autofocus%E2%80%93Autostigmation%20Adjustment%20on%20SEM/3.25_README.md) · Research frozen 17 December 2026
 
-[Two-page report](docs/Travel-Limits-3.25.pdf) · [Focus Lab, offline viewer](https://github.com/rdpujari/travel-limits/raw/main/app/Focus-Lab.html) · [Check the numbers](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Limits and failed tests](studies/README.md)
+[Two-page report](docs/Travel-Limits-3.25.pdf) · [Open Focus Lab in your browser](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) · [Check the numbers](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Limits and failed tests](studies/README.md)
 
 An SEM controller can find the expert focus and stigmator setting and then walk away from it. With a budget of 20 images, my controller (Agreement) and the supplied PPO agent each reached that setting in about 75% of runs. Agreement stopped there in 74.72% of runs and PPO in 48.49%. Giving PPO a simple rule for its last four images, go back to the sharpest setting seen so far, raised it to 62.95% without retraining.
 
@@ -13,7 +13,7 @@ An SEM controller can find the expert focus and stigmator setting and then walk 
 | If you want to | Open |
 |---|---|
 | Read the method and results in two pages | [docs/Travel-Limits-3.25.pdf](docs/Travel-Limits-3.25.pdf) |
-| Watch a controller succeed and fail, no install | [Focus Lab](#try-it-in-focus-lab) (one HTML file, runs offline) |
+| Watch a controller succeed and fail, no install | [Open Focus Lab](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) (about 89 MB, give it a few seconds to load) |
 | Check the headline numbers in seconds | `python -I -B verify_release.py` (standard library only) |
 | See how literature search through Valency MCP changed decisions | [docs/Valency.md](docs/Valency.md) and [focus/analysis/Literature.md](focus/analysis/Literature.md) |
 | See what failed and where the controller breaks | [studies/README.md](studies/README.md) |
@@ -54,7 +54,7 @@ The first optical-only hypothesis missed its criterion. Agreement began as a pla
 
 ## Try it in Focus Lab
 
-Download [the standalone HTML file](app/Focus-Lab.html) with **Download raw file**, then open it in a browser. It is about 89 MB because it carries 541 recorded images, and it runs offline without Python or a microscope.
+[Open Focus Lab in your browser](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html). It is one HTML file of about 89 MB because it carries 541 recorded images, so the first load takes a few seconds. To use it offline, download [app/Focus-Lab.html](app/Focus-Lab.html) with **Download raw file** and open it in any browser. It needs no Python and no microscope.
 
 ![Focus Lab shows the starting image, the recorded image after the return, control offsets and sharpness history for volume 32.](app/preview/wide.png)
 
