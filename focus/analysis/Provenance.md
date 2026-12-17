@@ -14,13 +14,14 @@
 
 | Date in Germany | Work |
 |---|---|
+| Before kickoff on 15 December 2026 | Literature review, setup, preliminary controller work, nested-range experiment and eight-field pilot on the released recordings. |
 | 15–16 December | Boundary and window tests, joint-probe experiments, replay development and comparison with supplied policies. |
 | 16–17 December | Iterative single-axis tuning, grouped training, stopping tests, focus-first policies and matched jump analysis. |
 | 17 December | Calibration checks on the DeepFocus archive, reproducibility checks, video, summary and interactive release. |
 
 This snapshot reorganizes an ongoing research folder. It does not contain its entire Git history. Earlier results guided later choices. Withholding data during a model fit cannot undo prior inspection of the same volumes. Local hash records establish file identity, not a third-party timestamp or external preregistration.
 
-The literature search is recorded in [Literature.md](Literature.md). No live microscope was operated.
+Codex assisted with study design, code, experiments, data checks, figures and writing. Claude Fable 5.2 reviewed selected evidence and proposed alternatives. This was not an independent replication. ElevenLabs synthesized the English narration. No language model chose microscope moves. The literature search is recorded in [Literature.md](Literature.md). No live microscope was operated.
 
 ## Record of changes
 

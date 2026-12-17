@@ -1,6 +1,21 @@
 # How Valency MCP informed the SEM study
 
-The useful change was to test the sharpness score separately from the controller. A search can converge perfectly on the wrong image if its objective disagrees with the expert setting. The archived SEM literature notes also document why we compared the learned moves with search alone.
+Could perfect search still choose the wrong image? I used Valency MCP to look for false peaks in SEM autofocus. [Query V5](../focus/analysis/literature/All-searches.json) returned [Rudnaya et al. on sharpness measures](https://doi.org/10.1111/j.1365-2818.2010.03383.x) first and [a study of focusing in noisy SEM images](https://pubmed.ncbi.nlm.nih.gov/15283247/) fourth. I separated two questions. Does the score favor the expert setting? Can a controller actually reach it and stop?
+
+## What changed in volume 13
+
+I ranked all 343 recorded settings, then checked the earlier search runs from the same 343 starts. The revised score averages the log of gradient energy at four image scales. All four come from a single acquisition.
+
+| Score | Rank of the expert setting (1 is best) | Exact stops in the earlier search |
+|---|---:|---:|
+| Original gradient energy | 340 | 0 / 343 |
+| Four-scale score | 1 | 82 / 343 |
+
+Across the 40 volumes, the expert setting ranked first in 34 with the original score and in all 40 with the revised score. I selected the score on these data. The example shows why fixing the score alone can leave a search problem. It cannot establish transfer to new specimens.
+
+The later [return rule](../studies/Robustness%20325/finish_policy.py) uses the four-scale score to choose among visited settings. At a cap of 20, its four-request reserve gave 62.95% exact stops against 51.38% for a random choice matched on return cost. That [control](../studies/Robustness%20325/equal_summary.csv) tests the choice of destination. It does not measure a causal effect of Valency on controller performance.
+
+Run `python -I -B docs/check_valency.py` from the repository root. It prints the saved query, papers and every volume whose expert rank changed. It reads the [archived rankings and outcomes](../focus/analysis/literature/recheck.csv) offline. The rows labeled `gradient` and `scale` belong to an earlier study, distinct from Agreement and PPO.
 
 ## Search evidence and limits
 

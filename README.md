@@ -2,9 +2,11 @@
 
 Travel Limits · Rohitdutt Pujari, FAU Erlangen (solo student entry) · ML for Microscopy Hackathon 3 · [Challenge 3.25](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/3.%20Active%20Experiment/3.25_Fast%20and%20Robust%20Autofocus%E2%80%93Autostigmation%20Adjustment%20on%20SEM/3.25_README.md) · Research frozen 17 December 2026
 
-[Two-page report](docs/Travel-Limits-3.25.pdf) · [Open Focus Lab in your browser](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) · [Check the numbers](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Limits and failed tests](studies/README.md)
+[Two-page report](https://rdpujari.github.io/travel-limits/docs/Travel-Limits-3.25.pdf) · [Watch Focus Lab (2:38)](https://rdpujari.github.io/travel-limits/watch/) · [Open Focus Lab in your browser](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) · [Check the numbers](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Limits and failed tests](studies/README.md)
 
-An SEM controller can find the expert focus and stigmator setting and then walk away from it. With a budget of 20 images, my controller (Agreement) and the supplied PPO agent each reached that setting in about 75% of runs. Agreement stopped there in 74.72% of runs and PPO in 48.49%. Giving PPO a simple rule for its last four images, go back to the sharpest setting seen so far, raised it to 62.95% without retraining.
+A scanning electron microscope (SEM) can reach the expert setting and then move away. At a limit of 20 images, my hybrid controller, Agreement, and the supplied reinforcement learning agent, trained with proximal policy optimization (PPO), each reached that setting in about 75% of runs. Agreement stopped there in 74.72% of runs and PPO in 48.49%.
+
+I gave PPO a way back. With four requests left, it returns to the sharpest setting it has seen if it can get there. Exact stops rose to **62.95%** without retraining. Mean image use fell from **17.69 to 15.89 requests**.
 
 ![Visit and exact stop rates at 20 and 25 images. The orange segment shows how often a controller visited the expert setting but failed to finish there.](app/stops.svg)
 
@@ -12,7 +14,8 @@ An SEM controller can find the expert focus and stigmator setting and then walk 
 
 | If you want to | Open |
 |---|---|
-| Read the method and results in two pages | [docs/Travel-Limits-3.25.pdf](docs/Travel-Limits-3.25.pdf) |
+| Read the method and results in two pages | [PDF](docs/Travel-Limits-3.25.pdf) · [LaTeX and figures](docs/report/) |
+| Follow the example in volume 35 | [Video and transcript](https://rdpujari.github.io/travel-limits/watch/) · [English captions](watch/Focus-Lab.srt) |
 | Watch a controller succeed and fail, no install | [Open Focus Lab](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) (about 89 MB, give it a few seconds to load) |
 | Check the headline numbers in seconds | `python -I -B verify_release.py` (standard library only) |
 | See how literature search through Valency MCP changed decisions | [docs/Valency.md](docs/Valency.md) and [focus/analysis/Literature.md](focus/analysis/Literature.md) |
@@ -30,6 +33,20 @@ When should the controller trust a learned move? Agreement first finds a local f
 
 Can an existing policy finish better? I kept PPO's recorded actions until four requests remained, honoring earlier stops and exits. If the best multiscale sharpness score seen so far was within reach, the controller went back there one axis at a time. This uses an extra image score and changes the path. PPO is not retrained. [Return function](studies/Robustness%20325/finish_policy.py) · [Matched-cost control](studies/Robustness%20325/equal_cost.py)
 
+### How many images does a better stop cost?
+
+The cap is the maximum the controller can spend. It can stop early. The first image, repeats, return moves and attempted exits all count. Moving back to a known setting can take fewer requests than continuing the search.
+
+| Policy at a cap of 20 | Exact stops | Mean requests |
+|---|---:|---:|
+| Supplied PPO | 48.49% | 17.69 |
+| PPO with four reserved (primary test) | 62.95% | 15.89 |
+| PPO with two reserved | 69.33% | 17.05 |
+| PPO with six reserved | 53.78% | 14.37 |
+| Agreement | 74.72% | 18.65 |
+
+Reserving four requests raised the stop rate in 39 of 40 volumes. A random return with the same movement cost reached 51.38%. Two and six were planned sensitivity checks. Reserving two let PPO search longer. It used 1.16 more images on average than the four-request rule and stopped correctly more often. Each policy ran with its assigned budget. These replays cannot measure scan time or how long the microscope takes to settle.
+
 ### Results at 25 image requests
 
 | Controller on the authors' five volume folds | Exact stop | Strict stop | Mean requests |
@@ -40,9 +57,15 @@ Can an existing policy finish better? I kept PPO's recorded actions until four r
 | PPO with four requests reserved | 75.81% | 53.88% | 18.55 |
 | Supplied PPO | 66.12% | 47.87% | 19.52 |
 
-An exact stop matches the expert on all three axes, and PPO must issue STOP. A strict stop also requires every frame to come from the recorded grid. Both rates use all starts as the denominator within each volume. I averaged seeds within volumes and weighted the 40 volumes equally. The first image counts as a request. Requests measure acquisition cost, not elapsed time.
+An exact stop matches the expert on all three axes, and PPO must issue STOP. A strict stop also requires every frame to come from the recorded grid. Both rates use all starts as the denominator within each volume. I averaged seeds within volumes and weighted the 40 volumes equally. The two budgets were evaluated separately.
 
-Agreement used 1.41 more requests on average than PPO. The four-request return improved PPO on 39 of 40 volumes and used fewer requests on average. Reserving two requests did better still, at 77.93% exact. Four was the planned comparison, and two and six were sensitivity tests. Some individual successes became misses. [Controller results](studies/Robustness%20325/stop.csv) · [Return results](studies/Robustness%20325/equal_summary.csv) · [Paired visits](studies/Robustness%20325/joint.csv)
+At the same 25-image cap, Agreement gained 18.88 percentage points over PPO and used 1.41 more requests. With only 20 allowed, Agreement still exceeded PPO at 25 by 8.60 points and used 0.86 fewer requests on average (differences from unrounded means). The four-request return improved PPO on 39 of 40 volumes at 25. Some starts still went from successes to misses. [Controller results](studies/Robustness%20325/stop.csv) · [Return results](studies/Robustness%20325/equal_summary.csv) · [Paired visits](studies/Robustness%20325/joint.csv)
+
+### What Valency changed
+
+I used Valency MCP to look for evidence that noise or texture can make a misleading image look sharp. That led me to test the score against every image in each recorded grid. In volume 13, the single-scale score ranked the expert setting **340th of 343**. Scoring the same image at four scales put it first. The earlier search still found and stopped there from only 82 of 343 starts. That difference is why I check the score, the path and the stopping decision separately.
+
+The expert setting ranked first on 34 of 40 grids under the old score and 40 of 40 under the revised one. I chose the score after inspecting those grids. [Query V5, papers, limitations and a reproducible check](docs/Valency.md)
 
 ### Held-out dates
 
@@ -88,10 +111,11 @@ The return replay uses saved PPO actions and measured scores. The private checkp
 
 ## Repository map
 
-The current work is in the first four rows. The rest is the record of how the project got there.
+The first five rows cover the current work. The rest is the record of how the project got there.
 
 | Path | What it contains |
 |---|---|
+| [watch](watch/) | Video player, transcript, cover and English captions |
 | [docs](docs/) | Two-page report, figures and their scripts, reproduction guide, Valency notes |
 | [studies](studies/) | Stopping rules, robustness, failure cases, date refits, optical measurements and simulation results for the frozen controller |
 | [focus](focus/) | Agreement: controller code, fitted models, image features, training code, saved trajectories and the first Agreement report |
@@ -107,4 +131,4 @@ The current work is in the first four rows. The rest is the record of how the pr
 
 Kevin Zhang shared the PPO checkpoints and suggested testing small sequential moves, acquisition cost, interpretability and transfer across sessions. [SEM-FASTGym V1.0](https://doi.org/10.5281/zenodo.25042491) by Zhang et al. supplies the recorded images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Software revision and licensing](focus/analysis/Provenance.md) · [Valency literature decisions](focus/analysis/Literature.md) · [Citation](CITATION.cff) · [MIT license for original code](LICENSE)
 
-I have not tested this controller on live hardware.
+Before the 15 December kickoff I reviewed literature, set up the software, tried preliminary controllers and ran a nested-range experiment and an eight-field pilot. During the event I developed and compared the sequential controllers, tested the return rule and built Focus Lab. Codex assisted with the experiments, code and writing. Claude reviewed selected evidence. ElevenLabs synthesized the narration. I have not tested this controller on live hardware.
