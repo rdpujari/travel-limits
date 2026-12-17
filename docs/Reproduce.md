@@ -1,4 +1,40 @@
-# How to reproduce Travel Limits
+# Reproduce the frozen 3.25 study
+
+Start at the repository root with Python 3.12. Use a standard Git checkout or extract the entire source ZIP. Keep the saved arrays and newline conventions intact. The verifier uses the standard library. The controller replay needs the packages pinned in [focus/requirements.txt](../focus/requirements.txt).
+
+~~~sh
+python -I -B verify_release.py
+python -I -B app/build.py
+python -I -B focus/check.py --paths
+python -I -B focus/compare.py
+python -I -B focus/stability.py
+~~~
+
+The first command verifies the recorded file hashes and recomputes headline rates. The second reconstructs the HTML using the embedded image and path caches plus the CSV files. The next two check 152,076 date-split controller paths and 152,076 archived PPO paths. The last reports training sensitivity. These checks do not refit models.
+
+## Rerun the saved policies
+
+In a Python 3.12 virtual environment, run the following from the root.
+
+~~~sh
+python -m pip install -r focus/requirements.txt
+python -I -B focus/reproduce.py --volume vol_14 --start 2 0 0
+python -I -B focus/reproduce.py --volume all --rule agreement --seed 325
+python -I -B focus/reproduce.py --volume all --rule agreement --seed 326
+python -I -B focus/reproduce.py --volume all --rule agreement --seed 327
+python -I -B replay_returns.py --volume vol_32
+python -I -B replay_returns.py --volume all
+~~~
+
+The first example finishes in 13 requests. Agreement uses the held-out date by default. Exact volume means at 25 images round to 84.33%, 84.28% and 84.10% for these seeds. Average the unrounded means to obtain 84.24%. The [training guide](../focus/analysis/Methods.md) covers the earlier model fits, raw feature checks and a separate end-to-end rerun. Use the three-seed tables in [Robustness 325](../studies/Robustness%20325/stop.csv) for 20 and 25. Other image caps can have different seed coverage.
+
+The return replay uses the saved PPO actions and multiscale features. It reconstructs the intervention and checks every changed path plus the equal-cost control against the archive. The default checks one volume. The all-volume command checks 40 volumes, three seeds, two caps and three reserve sizes. Use `--workers 1` on a small computer. No PPO checkpoint, live microscope, language model, cloud account or GPU is required for these checks.
+
+## Earlier full-grid comparison
+
+Use [the full-grid protocol and commands](../native/README.md) for the learned controller, raw-image replay, matched comparisons and upstream benchmarks. The following instructions cover the separate historical experiments.
+
+## Historical Travel Limits experiments
 
 ## Judge workflow
 
