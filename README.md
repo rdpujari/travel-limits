@@ -120,8 +120,8 @@ The first five rows cover the current work. The rest is the record of how the pr
 | [studies](studies/) | Stopping rules, robustness, failure cases, date refits, optical measurements and simulation results for the frozen controller |
 | [focus](focus/) | Agreement: controller code, fitted models, image features, training code, saved trajectories and the first Agreement report |
 | [app](app/) | Focus Lab, its build script, visual tests and preview images |
-| [Full-grid study](Full-grid-study.md), [native](native/) | Earlier controller and PPO checkpoint evaluation on the full grid |
-| [Earlier studies](Earlier-studies.md), [margin-study](margin-study/), [control-study](control-study/), [all-starts](all-starts/), [diagonal](diagonal/), [equal_tuning](equal_tuning/) | Earlier comparisons: learned corrections against search, sharpness scores, joint probes and equal tuning, each with its frozen protocol |
+| [Full-grid study](docs/Full-grid-study.md), [native](native/) | Earlier controller and PPO checkpoint evaluation on the full grid |
+| [Earlier studies](docs/Earlier-studies.md), [margin-study](margin-study/), [control-study](control-study/), [all-starts](all-starts/), [diagonal](diagonal/), [equal_tuning](equal_tuning/) | Earlier comparisons: learned corrections against search, sharpness scores, joint probes and equal tuning, each with its frozen protocol |
 | [benchmark](benchmark/), [bridge](bridge/), [diagnostics](diagnostics/), [auditor](auditor/), [limit_guard](limit_guard/) | Boundary diagnostics: what happens when a move leaves the recorded volume, plus a reusable movement guard |
 | [archive](archive/) | Earlier narrated videos and two-page reports |
 | `verify_release.py`, `replay_returns.py` | Release check for every file and headline number, and the PPO return replay |
