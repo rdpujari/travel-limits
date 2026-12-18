@@ -1,6 +1,6 @@
 # Stopping errors in SEM autofocus and astigmatism correction
 
-Travel Limits · Rohitdutt Pujari, FAU Erlangen (solo student entry) · ML for Microscopy Hackathon 3 · [Challenge 3.25](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/3.%20Active%20Experiment/3.25_Fast%20and%20Robust%20Autofocus%E2%80%93Autostigmation%20Adjustment%20on%20SEM/3.25_README.md) · Research frozen 17 December 2026
+Travel Limits · Rohitdutt Pujari, FAU Erlangen · ML for Microscopy Hackathon 3 · [Challenge 3.25](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/3.%20Active%20Experiment/3.25_Fast%20and%20Robust%20Autofocus%E2%80%93Autostigmation%20Adjustment%20on%20SEM/3.25_README.md) 
 
 [Two-page report](https://rdpujari.github.io/travel-limits/docs/Travel-Limits-3.25.pdf) · [Watch Focus Lab (2:38)](https://rdpujari.github.io/travel-limits/watch/) · [Open Focus Lab in your browser](https://rdpujari.github.io/travel-limits/app/Focus-Lab.html) · [Check the numbers](#reproduce-the-results) · [Controller code](focus/code/focus_first.py) · [Limits and failed tests](studies/README.md)
 
