@@ -1791,7 +1791,7 @@
   "focus/data/volumes.csv": "f99a53e4448da91a34a0ed40662b3c7af30d5802077cb3e8dc4adf319f09b1e0",
   "focus/explain.py": "0945780d6a9733f6caf4b6048ba14a9adbfb51a0066a7f18f5239e01681e6a42",
   "focus/literature.py": "5a204052554bc12290b5b51afaa5718e9604e435dc0d3804e73fe802bea2519b",
-  "focus/manifest.json": "7f92f47f8cbf84f3dd965dd21b8332c582bd297c94c284671500a93ed2a91c72",
+  "focus/manifest.json": "ebac54f603b016b549ad737de5e2dbe27736bbfe4b6a988fe98399559d3984c7",
   "focus/raw_check.py": "29d1a690774a8d0a5acabf4c1c68bdc1229b96cb7b87ca4e60fb00f0d8e3ad05",
   "focus/refit.py": "c8123acd150b688577d0008701bfbeadf6d16a4f2f2a1bc388f59f02b2cbe517",
   "focus/reproduce.py": "fd40e002850e485d6363cdefa579df8a3a8138fa14c734501ddfb379f04b61b1",
